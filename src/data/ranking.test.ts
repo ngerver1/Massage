@@ -2,22 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { REGIONS } from '../body/art';
 import { formatHash, parseHash } from '../hashState';
 import { MUSCLES } from './muscles';
-import { MAX_SUSPECTS, coveredRegionIds, rankSuspects } from './ranking';
+import { MAX_MUSCLES, coveredRegionIds, rankMuscles } from './ranking';
 
 
-describe('rankSuspects (SPEC D21)', () => {
-  it('numbers suspects 1..n, at most five, each muscle once', () => {
+describe('rankMuscles (SPEC D21)', () => {
+  it('numbers likely muscles 1..n, at most five, each muscle once', () => {
     for (const r of REGIONS) {
-      const list = rankSuspects(r.id);
-      expect(list.length).toBeLessThanOrEqual(MAX_SUSPECTS);
+      const list = rankMuscles(r.id);
+      expect(list.length).toBeLessThanOrEqual(MAX_MUSCLES);
       expect(list.map((s) => s.rank)).toEqual(list.map((_, i) => i + 1));
       expect(new Set(list.map((s) => s.muscle.id)).size).toBe(list.length);
     }
   });
 
-  it('puts direct suspects (refers, pulls) first, and only shared neighbours before spillover', () => {
+  it('puts direct likely muscles (refers, pulls) first, and only shared neighbours before spillover', () => {
     for (const r of REGIONS) {
-      const list = rankSuspects(r.id);
+      const list = rankMuscles(r.id);
       let seenLater = false;
       for (const s of list) {
         if (s.reason === 'refers' || s.reason === 'pulls') expect(seenLater, `${r.id}: ${s.muscle.id}`).toBe(false);
@@ -30,14 +30,14 @@ describe('rankSuspects (SPEC D21)', () => {
     }
   });
 
-  it('justifies every suspect from the data', () => {
+  it('justifies every likely muscle from the data', () => {
     for (const r of REGIONS) {
-      const list = rankSuspects(r.id);
+      const list = rankMuscles(r.id);
       for (const s of list) {
         if (s.reason === 'worksWith') {
           for (const by of s.worksWithIds!) {
-            const suspect = MUSCLES.find((m) => m.id === by)!;
-            expect(suspect.worksWith.some((w) => w.muscleId === s.muscle.id)).toBe(true);
+            const source = MUSCLES.find((m) => m.id === by)!;
+            expect(source.worksWith.some((w) => w.muscleId === s.muscle.id)).toBe(true);
           }
         } else {
           expect(
@@ -49,11 +49,11 @@ describe('rankSuspects (SPEC D21)', () => {
   });
 
   it('puts scalenes first for pain between the shoulder blades', () => {
-    expect(rankSuspects('between-blades')[0].muscle.id).toBe('scalenes');
+    expect(rankMuscles('between-blades')[0].muscle.id).toBe('scalenes');
   });
 
-  it('gives every covered region at least one suspect', () => {
-    for (const id of coveredRegionIds()) expect(rankSuspects(id).length, id).toBeGreaterThan(0);
+  it('gives every covered region at least one likely muscle', () => {
+    for (const id of coveredRegionIds()) expect(rankMuscles(id).length, id).toBeGreaterThan(0);
   });
 });
 

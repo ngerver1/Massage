@@ -157,9 +157,23 @@ body {
 
 .region--selected {
   fill: rgba(198, 40, 40, 0.28);
+}
+
+/* Once an area is picked, hide the other region outlines so the muscle stands out. */
+.body-svg--has-selection .region {
+  stroke: none;
+}
+
+.region-outline {
+  pointer-events: none;
+}
+
+.region-outline path {
+  fill: none;
   stroke: var(--pain);
-  stroke-width: 1.5px;
-  stroke-dasharray: 5 3;
+  stroke-width: 2px;
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
 }
 
 .region:focus-visible {
@@ -297,6 +311,90 @@ body {
 .target__meta {
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+.steps {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 10px;
+}
+
+.step {
+  width: 36px;
+  height: 36px;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 700;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+}
+
+.step--neighbour {
+  border-style: dashed;
+}
+
+.step[aria-selected='true'] {
+  color: #fff;
+  background: var(--accent);
+}
+
+.check {
+  padding: 12px 14px;
+  background: var(--bg);
+  border-radius: 14px;
+}
+
+.check__count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.check__name {
+  margin: 2px 0 2px;
+  font-size: 1.2rem;
+}
+
+.check__meta {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.check__find {
+  margin: 8px 0 0;
+}
+
+.check__actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.button {
+  flex: 1;
+  padding: 10px 12px;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--body-outline);
+  border-radius: 12px;
+}
+
+.button--primary {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.sheet__change {
+  display: block;
+  margin-top: 12px;
 }
 
 .target--neighbour {

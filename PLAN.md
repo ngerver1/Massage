@@ -53,16 +53,16 @@ Status: built; PR open.
 - **Regions (D18, D24):** `scripts/art/pain_points.py` now writes 55 landmark-anchored seeds (`scripts/art/seeds.json`, including the new "Outer knee" on the lateral femoral condyle). `scripts/art/regions.py` grows them into non-overlapping, bilateral regions: each body pixel is labelled with its nearest bone group from the BodyParts3D skeleton (head and neck, trunk, upper arm, forearm and hand, thigh, knee zone, lower leg and foot) and joins the nearest seed in its group. Output: `src/body/regions.json` (23 front, 29 back, 3 sole).
 - **App:** tapping anywhere inside a region selects it (red tint, both sides); the list is grouped by body area; point markers and `points.json` are gone. URL hash uses `#/region/<id>/muscle/<id>`.
 - **Data (D20):** `refersTo.pointId` became `regionId`. Each region grows from the seed with the same id, so every referral keeps its sourced location; no mapping changed. `related` became `worksWith` (notes kept, all from the milestone 2 sources). `pullsOn` is empty for all 11 muscles: none of the milestone 2 sources were read for tension links, and this environment can't open them, so they wait for milestone 5/6. `pressTest` is in the schema as optional until milestone 5.
-- **Ranking (D21):** `rankSuspects`: main referrers and "pulls on" → "works with" neighbours shared by several suspects → spillover → other neighbours; up to five. History goes first once milestone 5 adds it.
-- **UI:** each suspect says why it's listed ("Refers pain here", "Sometimes refers pain here", "Works with X · worth checking"); neighbours have a dashed border and dashed outline on the body; the card shows "Works with (worth checking)".
+- **Ranking (D21):** `rankMuscles`: main referrers and "pulls on" → "works with" neighbours shared by several likely muscles → spillover → other neighbours; up to five. History goes first once milestone 5 adds it.
+- **UI:** each likely muscle says why it's listed ("Refers pain here", "Sometimes refers pain here", "Works with X · worth checking"); neighbours have a dashed border and dashed outline on the body; the card shows "Works with (worth checking)".
 
-Known gaps: the outer knee has no suspects yet (TFL and the quads arrive in milestone 6); region edges are straight-line splits between seeds, so some look angular.
+Known gaps: the outer knee has no likely muscles yet (TFL and the quads arrive in milestone 6); region edges are straight-line splits between seeds, so some look angular.
 
 ## Milestone 5: Press test and history (local)
 
 Status: not started. Run as a local session (needs medical sites).
 
-1. `pressTest` for each muscle (D22), from sources; the card opens with it: "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next suspect; not sure → treat gently.
+1. `pressTest` for each muscle (D22), from sources; the card opens with it: "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next likely muscle; not sure → treat gently.
 2. `src/data/history.ts` (D23): "This helped" / "Didn't help" on every card, stored in local storage only; helped muscles rank first for that region, labelled "Helped you before".
 3. Card order per SPEC: name → press test → find it → massage → stretch → works with → this helped / didn't help → sources → note.
 
