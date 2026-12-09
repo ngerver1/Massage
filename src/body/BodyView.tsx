@@ -1,79 +1,73 @@
-import type { PointerEvent } from 'react';
-import { ART, MUSCLE_IDS, POINTS, muscleBadgeSpots, nearestPoint, pointById, type ViewId } from './art';
+import { ART, MUSCLE_IDS, REGIONS, muscleBadgeSpots, type ViewId } from './art';
 
 export type BodyViewProps = {
   view: ViewId;
-  selectedPointId: string | null;
+  selectedRegionId: string | null;
   highlightedMuscleIds: string[];
   /** Rank numbers to show on highlighted muscles, by muscle id. */
   muscleRanks?: Record<string, number>;
-  /** The muscle picked from the list: drawn stronger, others fade back. */
+  /** The muscle whose card is open: drawn stronger, others fade back. */
   focusedMuscleId?: string | null;
-  /** Related muscles ("Also check"): drawn with a dashed outline. */
-  relatedMuscleIds?: string[];
-  onSelectPoint: (id: string) => void;
-  /** Tap radius in on-screen pixels; converted to image pixels at the current size. */
-  tapRadiusPx?: number;
+  /** "Works with" suspects and neighbours: drawn with a dashed outline. */
+  dashedMuscleIds?: string[];
+  onSelectRegion: (id: string) => void;
   label: string;
 };
 
-/** One view of the body: the illustration, any highlighted muscles, and the pain point markers. */
+/** One view of the body: the illustration, tappable regions, and highlighted muscles. */
 export function BodyView({
   view,
-  selectedPointId,
+  selectedRegionId,
   highlightedMuscleIds,
   muscleRanks = {},
   focusedMuscleId = null,
-  relatedMuscleIds = [],
-  onSelectPoint,
-  tapRadiusPx = 22,
+  dashedMuscleIds = [],
+  onSelectRegion,
   label,
 }: BodyViewProps) {
   const art = ART.views[view];
-  const selected = selectedPointId ? pointById(selectedPointId) : null;
-  const muscles = MUSCLE_IDS.filter((id) => ART.muscles[id].view === view && highlightedMuscleIds.includes(id));
-  const related = MUSCLE_IDS.filter(
-    (id) => ART.muscles[id].view === view && relatedMuscleIds.includes(id) && !highlightedMuscleIds.includes(id),
-  );
-
-  const onPointerUp = (event: PointerEvent<SVGSVGElement>) => {
-    if ((event.target as Element).closest('[data-ignore-tap]')) return;
-    const svg = event.currentTarget;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const pt = new DOMPoint(event.clientX, event.clientY).matrixTransform(ctm.inverse());
-    const pxPerImagePx = Math.hypot(ctm.a, ctm.b);
-    const hit = nearestPoint(view, pt.x, pt.y, tapRadiusPx / pxPerImagePx);
-    if (hit) onSelectPoint(hit.id);
-  };
-
+  const shown = MUSCLE_IDS.filter((id) => ART.muscles[id].view === view && highlightedMuscleIds.includes(id));
   const dot = art.height / 160;
 
+  const muscleClass = (id: string) =>
+    [
+      'muscle',
+      dashedMuscleIds.includes(id) ? 'muscle--dashed' : '',
+      focusedMuscleId === id ? 'muscle--focused' : focusedMuscleId ? 'muscle--faded' : '',
+    ]
+      .filter(Boolean)
+      .join(' ');
+
   return (
-    <svg
-      className={`body-svg body-svg--${view}`}
-      viewBox={`0 0 ${art.width} ${art.height}`}
-      role="group"
-      aria-label={label}
-      onPointerUp={onPointerUp}
-    >
+    <svg className={`body-svg body-svg--${view}`} viewBox={`0 0 ${art.width} ${art.height}`} role="group" aria-label={label}>
       <image href={`${import.meta.env.BASE_URL}${art.src}`} width={art.width} height={art.height} />
-      <g className="muscles" aria-hidden="true">
-        {related.map((id) => (
-          <path key={id} id={`muscle-${id}`} className="muscle muscle--related" d={ART.muscles[id].d} fillRule="evenodd" />
-        ))}
-        {muscles.map((id) => (
+      <g className="regions">
+        {REGIONS.filter((r) => r.view === view).map((r) => (
           <path
-            key={id}
-            id={`muscle-${id}`}
-            className={
-              focusedMuscleId === id ? 'muscle muscle--focused' : focusedMuscleId ? 'muscle muscle--faded' : 'muscle'
-            }
-            d={ART.muscles[id].d}
+            key={r.id}
+            id={`region-${r.id}`}
+            className={selectedRegionId === r.id ? 'region region--selected' : 'region'}
+            d={r.shape}
             fillRule="evenodd"
+            role="button"
+            tabIndex={0}
+            aria-label={r.label}
+            aria-pressed={selectedRegionId === r.id}
+            onClick={() => onSelectRegion(r.id)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onSelectRegion(r.id);
+              }
+            }}
           />
         ))}
-        {muscles
+      </g>
+      <g className="muscles" aria-hidden="true">
+        {shown.map((id) => (
+          <path key={id} id={`muscle-${id}`} className={muscleClass(id)} d={ART.muscles[id].d} fillRule="evenodd" />
+        ))}
+        {shown
           .filter((id) => muscleRanks[id])
           .flatMap((id) =>
             muscleBadgeSpots(id).map(([x, y], i) => (
@@ -85,30 +79,6 @@ export function BodyView({
               </g>
             )),
           )}
-      </g>
-      <g className="points">
-        {POINTS.filter((p) => p.view === view).map((p) =>
-          p.spots.map(([x, y], i) => (
-            <circle
-              key={`${p.id}-${i}`}
-              className={selected?.id === p.id ? 'point point--selected' : 'point'}
-              cx={x}
-              cy={y}
-              r={selected?.id === p.id ? dot * 1.5 : dot}
-              role={i === 0 ? 'button' : undefined}
-              tabIndex={i === 0 ? 0 : -1}
-              aria-label={i === 0 ? p.label : undefined}
-              aria-hidden={i === 0 ? undefined : true}
-              aria-pressed={i === 0 ? selected?.id === p.id : undefined}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  onSelectPoint(p.id);
-                }
-              }}
-            />
-          )),
-        )}
       </g>
     </svg>
   );

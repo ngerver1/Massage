@@ -9,11 +9,11 @@ const read = (rel: string) => JSON.parse(readFileSync(fileURLToPath(new URL(rel,
 const file = process.argv[2] ?? '../src/data/muscles.json';
 const muscles = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : read(file);
 const art = read('../src/body/art.json') as { muscles: Record<string, unknown> };
-const points = read('../src/body/points.json') as { id: string }[];
+const regions = read('../src/body/regions.json') as { id: string }[];
 
 const errors = validateMuscles(muscles, {
   artMuscleIds: Object.keys(art.muscles),
-  pointIds: points.map((p) => p.id),
+  regionIds: [...new Set(regions.map((r) => r.id))],
 });
 
 if (errors.length) {

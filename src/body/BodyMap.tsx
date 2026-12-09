@@ -1,29 +1,15 @@
-import { BodyView } from './BodyView';
+import { BodyView, type BodyViewProps } from './BodyView';
 import { usePinchZoom } from './usePinchZoom';
 
-export type BodyMapProps = {
-  selectedPointId: string | null;
-  highlightedMuscleIds: string[];
-  muscleRanks?: Record<string, number>;
-  focusedMuscleId?: string | null;
-  relatedMuscleIds?: string[];
-  onSelectPoint: (id: string) => void;
-};
+export type BodyMapProps = Omit<BodyViewProps, 'view' | 'label'>;
 
 /** Front and back bodies side by side, with the soles inset; pinch to zoom, double-tap to reset. */
-export function BodyMap({
-  selectedPointId,
-  highlightedMuscleIds,
-  muscleRanks,
-  focusedMuscleId,
-  relatedMuscleIds,
-  onSelectPoint,
-}: BodyMapProps) {
+export function BodyMap({ onSelectRegion, ...rest }: BodyMapProps) {
   const zoom = usePinchZoom();
   const select = (id: string) => {
-    if (!zoom.wasGesture()) onSelectPoint(id);
+    if (!zoom.wasGesture()) onSelectRegion(id);
   };
-  const shared = { selectedPointId, highlightedMuscleIds, muscleRanks, focusedMuscleId, relatedMuscleIds, onSelectPoint: select };
+  const shared = { ...rest, onSelectRegion: select };
   const { scale, x, y } = zoom.transform;
 
   return (
@@ -38,7 +24,7 @@ export function BodyMap({
           <BodyView view="back" label="Body, back view" {...shared} />
           <div className="sole-inset">
             <span className="sole-inset__label">Soles</span>
-            <BodyView view="sole" label="Soles of the feet" tapRadiusPx={14} {...shared} />
+            <BodyView view="sole" label="Soles of the feet" {...shared} />
           </div>
         </figure>
       </div>
