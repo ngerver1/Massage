@@ -86,7 +86,7 @@ export function usePinchZoom() {
 
   return {
     transform: t,
-    reset: () => setT({ scale: 1, x: 0, y: 0 }),
+    reset: useCallback(() => setT({ scale: 1, x: 0, y: 0 }), []),
     wasGesture,
     handlers: { onPointerDown, onPointerMove, onPointerUp, onPointerCancel: onPointerUp },
   };

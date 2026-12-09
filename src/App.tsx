@@ -1,10 +1,10 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BodyMap } from './body/BodyMap';
 import { ART, MUSCLE_IDS, REGIONS, groupedRegions, regionById } from './body/art';
 import { MuscleCard } from './components/MuscleCard';
 import { muscleById } from './data/muscles';
 import { muscleName } from './data/names';
-import { coveredRegionIds, rankSuspects, type Suspect } from './data/ranking';
+import { coveredRegionIds, rankMuscles, type RankedMuscle } from './data/ranking';
 import type { Selection } from './hashState';
 import { useSelection } from './useSelection';
 
@@ -19,18 +19,16 @@ const validSelection = (sel: Selection): Selection => ({
   muscleId: sel.muscleId && muscleById(sel.muscleId) ? sel.muscleId : null,
 });
 
-function reasonLine(s: Suspect): string {
-  const where = `on the ${WHERE[ART.muscles[s.muscle.id].view]}`;
-  const gentle = s.muscle.gentleOnly ? ' · gentle pressure only' : '';
-  switch (s.reason) {
+function reasonLine(m: RankedMuscle): string {
+  switch (m.reason) {
     case 'refers':
-      return `Refers pain here · ${where}${gentle}`;
+      return 'Often sends pain here';
     case 'pulls':
-      return `Pulls on this area through the ${s.via} · ${where}${gentle}`;
+      return `Pulls on this area through the ${m.via}`;
     case 'spillover':
-      return `Sometimes refers pain here · ${where}${gentle}`;
+      return 'Sometimes sends pain here';
     case 'worksWith':
-      return `Works with ${(s.worksWithIds ?? []).map((id) => muscleById(id)?.name ?? id).join(' and ')} · worth checking${gentle}`;
+      return `Works with ${(m.worksWithIds ?? []).map((id) => muscleById(id)?.name ?? id).join(' and ')} · worth checking`;
   }
 }
 
@@ -38,11 +36,13 @@ export function App() {
   const [sel, go, back] = useSelection(useCallback(validSelection, []));
   const [browseId, setBrowseId] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('regions');
+  const [step, setStep] = useState(0);
 
   const region = sel.regionId ? regionById(sel.regionId) ?? null : null;
-  const suspects = sel.regionId ? rankSuspects(sel.regionId) : [];
+  const ranked = sel.regionId ? rankMuscles(sel.regionId) : [];
   const card = sel.muscleId ? muscleById(sel.muscleId) ?? null : null;
-  const cardRank = suspects.find((s) => s.muscle.id === sel.muscleId)?.rank;
+  useEffect(() => setStep(0), [sel.regionId]);
+  const current = ranked[Math.min(step, ranked.length - 1)];
 
   const selectRegion = (id: string) => {
     setBrowseId(null);
@@ -52,12 +52,14 @@ export function App() {
   const openMuscle = (id: string) => go({ regionId: sel.regionId, muscleId: id });
   const closeCard = () => back({ regionId: sel.regionId, muscleId: null });
 
-  const highlighted = suspects.length ? suspects.map((s) => s.muscle.id) : card ? [card.id] : browseId ? [browseId] : [];
-  const dashed = [
-    ...suspects.filter((s) => s.reason === 'worksWith').map((s) => s.muscle.id),
-    ...(card ? card.worksWith.map((w) => w.muscleId) : []),
-  ];
-  const ranks = Object.fromEntries(suspects.map((s) => [s.muscle.id, s.rank]));
+  // One muscle on the body at a time: the open card's, else the current one in the list.
+  const shownId = card?.id ?? current?.muscle.id ?? browseId;
+  const dashed = card
+    ? card.worksWith.map((w) => w.muscleId)
+    : current?.reason === 'worksWith'
+      ? [current.muscle.id]
+      : [];
+  const highlighted = shownId ? [shownId, ...(card ? card.worksWith.map((w) => w.muscleId) : [])] : [];
 
   return (
     <div className="app">
@@ -68,42 +70,61 @@ export function App() {
 
       <BodyMap
         selectedRegionId={sel.regionId}
-        highlightedMuscleIds={card ? [...new Set([...highlighted, ...card.worksWith.map((w) => w.muscleId)])] : highlighted}
-        muscleRanks={ranks}
-        focusedMuscleId={card?.id ?? null}
+        highlightedMuscleIds={highlighted}
+        focusedMuscleId={card ? card.id : null}
         dashedMuscleIds={dashed}
         onSelectRegion={selectRegion}
       />
 
       <section className="sheet" aria-live="polite">
         {card ? (
-          <MuscleCard muscle={card} rank={cardRank} onClose={closeCard} onOpenMuscle={openMuscle} />
+          <MuscleCard
+            muscle={card}
+            rank={ranked.find((m) => m.muscle.id === card.id)?.rank}
+            onClose={closeCard}
+            onOpenMuscle={openMuscle}
+          />
         ) : region ? (
           <div className="sheet__selection">
             <h2 className="sheet__title">{region.label}</h2>
-            {suspects.length ? (
+            {current ? (
               <>
-                <p className="sheet__note">Suspects, most likely first. Test them in order:</p>
-                <ol className="targets">
-                  {suspects.map((s) => (
-                    <li key={s.muscle.id}>
-                      <button
-                        type="button"
-                        className={s.reason === 'worksWith' ? 'target target--neighbour' : 'target'}
-                        onClick={() => openMuscle(s.muscle.id)}
-                      >
-                        <span className="target__rank">{s.rank}</span>
-                        <span className="target__text">
-                          <span className="target__name">{s.muscle.name}</span>
-                          <span className="target__meta">{reasonLine(s)}</span>
-                        </span>
-                        <span className="target__chevron" aria-hidden="true">
-                          ›
-                        </span>
-                      </button>
-                    </li>
+                <div className="steps" role="tablist" aria-label="Muscles to check, most likely first">
+                  {ranked.map((m, i) => (
+                    <button
+                      key={m.muscle.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={i === step}
+                      aria-label={`${m.rank}. ${m.muscle.name}`}
+                      className={m.reason === 'worksWith' ? 'step step--neighbour' : 'step'}
+                      onClick={() => setStep(i)}
+                    >
+                      {m.rank}
+                    </button>
                   ))}
-                </ol>
+                </div>
+                <div className="check">
+                  <p className="check__count">
+                    Muscle {current.rank} of {ranked.length}
+                  </p>
+                  <h3 className="check__name">{current.muscle.name}</h3>
+                  <p className="check__meta">
+                    {reasonLine(current)} · on the {WHERE[ART.muscles[current.muscle.id].view]}
+                    {current.muscle.gentleOnly ? ' · gentle pressure only' : ''}
+                  </p>
+                  <p className="check__find">{current.muscle.pressTest ?? current.muscle.findIt}</p>
+                  <div className="check__actions">
+                    <button type="button" className="button button--primary" onClick={() => openMuscle(current.muscle.id)}>
+                      How to treat it
+                    </button>
+                    {step < ranked.length - 1 ? (
+                      <button type="button" className="button" onClick={() => setStep(step + 1)}>
+                        Next muscle ›
+                      </button>
+                    ) : null}
+                  </div>
+                </div>
               </>
             ) : (
               <p className="sheet__note">
@@ -114,7 +135,7 @@ export function App() {
           </div>
         ) : null}
 
-        {card ? null : (
+        {card || region ? null : (
           <>
             <div className="tabs" role="tablist">
               <button type="button" role="tab" aria-selected={tab === 'regions'} onClick={() => setTab('regions')}>
@@ -136,7 +157,6 @@ export function App() {
                           key={r.id}
                           type="button"
                           className={COVERED.has(r.id) ? 'chip' : 'chip chip--empty'}
-                          aria-pressed={r.id === sel.regionId}
                           onClick={() => selectRegion(r.id)}
                         >
                           {r.label}
@@ -161,7 +181,6 @@ export function App() {
                           setBrowseId(null);
                           go({ regionId: null, muscleId: id });
                         } else {
-                          if (sel.regionId) go({ regionId: null, muscleId: null });
                           setBrowseId(id === browseId ? null : id);
                         }
                       }}
@@ -179,6 +198,11 @@ export function App() {
           </>
         )}
 
+        {region && !card ? (
+          <button type="button" className="link sheet__change" onClick={() => back({ regionId: null, muscleId: null })}>
+            Choose a different area
+          </button>
+        ) : null}
         {card ? null : <p className="sheet__footer">Suggestions to try, not a diagnosis.</p>}
         <p className="sheet__fine">{ART.credit}</p>
       </section>

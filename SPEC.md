@@ -26,10 +26,10 @@ Exported from the original spec (PDF). The decisions below were made after it wa
 | D16 | **Area list brought forward** from milestone 5: the bottom panel lists every pain point by region, and a Muscles tab shows each muscle's shape for checking. | The list labels the points before you tap. |
 | D17 | *Superseded by D23.* Logging which targets helped is **later**, not v1. | Nick's call. |
 | D18 | **Regions replace points.** About 40–50 named regions, each a shaded area anchored to bone landmarks (for example "Outer knee" or "Between the shoulder blades"). Tapping anywhere inside selects it. Regions don't overlap and are bilateral. | A point implies a 1 cm spot; pain is felt over an area. |
-| D19 | **The app works like a physio.** Flow: where does it hurt → suspects → press test → treat → remember. | Find the source muscle, not just the sore spot. |
+| D19 | **The app works like a physio.** Flow: where does it hurt → likely muscles → press test → treat → remember. | Find the source muscle, not just the sore spot. |
 | D20 | **Three link types:** "refers pain to" (trigger point referral), "pulls on" (tension through a band or tendon, for example TFL → outer knee via the IT band), "works with" (neighbouring or complementary muscle). All are sourced. | Most of Nick's pain has come from neighbouring or complementary muscles, not the sore one. |
-| D21 | **One ranked suspect list.** Order: muscles that helped you before → main referrers and "pulls on" → spillover referrers → "works with" neighbours of those suspects, which move up if several suspects share them. Usually 2–5 suspects. | Keep it simple: one list, test in order. |
-| D22 | **Press test on every card:** "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next suspect. | That's how a physio confirms the source. |
+| D21 | **One ranked muscle list.** Order: muscles that helped you before → main referrers and "pulls on" → spillover referrers → "works with" neighbours of those likely muscles, which move up if several likely muscles share them. Usually 2–5 likely muscles. | Keep it simple: one list, test in order. |
+| D22 | **Press test on every card:** "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next likely muscle. | That's how a physio confirms the source. |
 | D23 | **Remember what helped** (brought forward from "Later ideas"). "This helped" and "Didn't help" buttons are stored on the phone only, and helped muscles rank first next time for that region. | Personal history is the strongest signal. |
 | D24 | **"Outer knee" region added.** | Nick's knee pain came from TFL, and there was no outer-knee spot. |
 
@@ -40,7 +40,7 @@ Pain Map is a phone-first web app: tap where it hurts, and a body diagram lights
 **Goals**
 
 - Find the source muscle, not just the sore spot. Referred pain and neighbouring muscles are the core.
-- Simple flow: tap where it hurts, test the suspects in order, treat the one that reproduces your pain.
+- Simple flow: tap where it hurts, test the likely muscles in order, treat the one that reproduces your pain.
 - Learn from what works for you.
 - Work offline from the home screen.
 
@@ -54,12 +54,12 @@ The model behind it is myofascial referred pain: a tight spot in one muscle is f
 ## User flow
 
 1. **Where does it hurt?** Tap a region (or pick from the list). It tints red.
-2. **Suspects.** One numbered list, most likely first, each highlighted on the body.
+2. **Likely muscles.** One numbered list, most likely first, each highlighted on the body.
 3. **Test.** Each card starts with a press test. Yes → treat. No → next. Not sure → treat gently.
 4. **Treat.** Massage (tool, cue, time), then stretch (hold). Gentle-only muscles: warning, stretch first.
 5. **Remember.** "This helped" moves the muscle to the top for that region next time, labelled "Helped you before".
 
-A red-flag safety screen before the suspects is deferred to v2.
+A red-flag safety screen before the likely muscles is deferred to v2.
 
 ## v1 content: 10 pain areas
 
@@ -124,7 +124,7 @@ type Muscle = {
 type HistoryEntry = { regionId: string; muscleId: string; result: "helped" | "didnt"; date: string };  // NEW, local storage only
 ```
 
-**Ranking (D21).** One ranked suspect list. Order: muscles that helped you before → main referrers and "pulls on" → spillover referrers → "works with" neighbours of those suspects, which move up if several suspects share them. Usually 2–5 suspects.
+**Ranking (D21).** One ranked muscle list. Order: muscles that helped you before → main referrers and "pulls on" → spillover referrers → "works with" neighbours of those likely muscles, which move up if several likely muscles share them. Usually 2–5 likely muscles.
 
 ## UI and body visual
 
@@ -135,14 +135,14 @@ One screen. Front and back bodies side by side, with the soles inset beside the 
 | State | Region | Muscles | Everything else |
 |---|---|---|---|
 | Idle | Faint outline | Hidden | Plain body |
-| Region tapped | Red tint, both sides | Suspects: blue, in their true shape, with rank numbers; "works with" suspects dashed | Unchanged |
+| Region tapped | Red tint, both sides | Likely muscles: blue, in their true shape, with rank numbers; "works with" likely muscles dashed | Unchanged |
 | Muscle selected | Red tint | Selected muscle pulses; others stay as above | Unchanged |
 
 **Layout (portrait phone)**
 
 - Top: title.
 - Middle: front and back bodies, about 60% of screen height, labelled "Front" and "Back", soles inset bottom right. Pinch to zoom, drag to pan, double-tap to reset.
-- Bottom panel: lists the regions grouped by body area (the full flow works without touching the body). After a tap, the suspect list, with a "works with [muscle]" line under neighbours and "Helped you before" where it applies.
+- Bottom panel: lists the regions grouped by body area (the full flow works without touching the body). After a tap, the muscle list, with a "works with [muscle]" line under neighbours and "Helped you before" where it applies.
 - Card order: name and plain name → press test → find it → massage → stretch (stretch first if gentle-only) → works with → This helped / Didn't help → sources → "Suggestions to try, not a diagnosis."
 - The current region and card live in the URL hash, so Android's back gesture closes a card instead of leaving the app.
 

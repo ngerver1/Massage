@@ -8,7 +8,7 @@ export type BodyViewProps = {
   muscleRanks?: Record<string, number>;
   /** The muscle whose card is open: drawn stronger, others fade back. */
   focusedMuscleId?: string | null;
-  /** "Works with" suspects and neighbours: drawn with a dashed outline. */
+  /** "Works with" likely muscles and neighbours: drawn with a dashed outline. */
   dashedMuscleIds?: string[];
   onSelectRegion: (id: string) => void;
   label: string;
@@ -39,7 +39,9 @@ export function BodyView({
       .join(' ');
 
   return (
-    <svg className={`body-svg body-svg--${view}`} viewBox={`0 0 ${art.width} ${art.height}`} role="group" aria-label={label}>
+    <svg
+      className={`body-svg body-svg--${view}${selectedRegionId ? ' body-svg--has-selection' : ''}`}
+      viewBox={`0 0 ${art.width} ${art.height}`} role="group" aria-label={label}>
       <image href={`${import.meta.env.BASE_URL}${art.src}`} width={art.width} height={art.height} />
       <g className="regions">
         {REGIONS.filter((r) => r.view === view).map((r) => (
@@ -79,6 +81,12 @@ export function BodyView({
               </g>
             )),
           )}
+      </g>
+      {/* The pain area's outline sits above the muscles so it never disappears under them. */}
+      <g className="region-outline" aria-hidden="true">
+        {REGIONS.filter((r) => r.view === view && r.id === selectedRegionId).map((r) => (
+          <path key={r.id} d={r.shape} fillRule="evenodd" />
+        ))}
       </g>
     </svg>
   );
