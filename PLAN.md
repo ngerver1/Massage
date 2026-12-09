@@ -8,7 +8,7 @@ Status: done (PR #1, merged 9 Dec 2026). Vite + React + TypeScript, Vitest, GitH
 
 ## Milestone 1b: Anatomical art and pain points
 
-Status: built; PR open.
+Status: done (PR #2, merged 9 Dec 2026).
 
 - Art pipeline in `scripts/art/` (Python, numpy + Pillow; `export_assets.py` also needs scikit-image):
   1. `bp3d_render.py`: renders the BodyParts3D skin front, back and sole; fills the eye sockets; smooths the groin.
@@ -23,15 +23,20 @@ Status: built; PR open.
 
 Known rough edges: the arm and torso edge is soft on the front view; fingers are spread; the soles inset is small without zooming.
 
+## Interim: muscles behind a tapped point
+
+Status: done (PR #3, merged 9 Dec 2026). `src/data/areas.ts` maps 21 of the 54 points to the SPEC's 10 checked areas and their ranked muscles; tapping a point lists them and highlights them with rank badges. Milestone 2 replaces this with each muscle's own `refersTo` list, so every point gets coverage.
+
 ## Milestone 2: Data and first muscles
 
-Status: not started.
+Status: not started. Run it as a **local** Claude Code session on Nick's PC: this cloud environment blocks the medical sites it needs (PainScience, PubMed Central, Wikipedia, Massage Today, FPnotebook all fail here).
 
 1. `src/data/schema.ts`: Zod schema for `Muscle` as in SPEC.md (with `refersTo` and `related`).
 2. `scripts/validate-data.ts` (run with `tsx`) before `vite build`. Fails on: a muscle with no sources or a source without a title or `https` URL; a muscle id not in `art.json`; a `refersTo.pointId` not in `points.json`; a `related.muscleId` that doesn't exist; duplicate ids.
 3. Vitest: the same checks, plus a bad fixture that must fail.
 4. `muscles.json` for the 11 muscles behind lower back, between the shoulder blades and back of neck: quadratus lumborum, gluteus medius, iliopsoas, lumbar erector spinae, scalenes, rhomboids, thoracic erector spinae, levator scapulae, suboccipitals, upper trapezius, splenius cervicis. Every field comes from a page read in the session (Accuracy rules). `refersTo` maps each muscle's published referral pattern onto the named points; `related` lists sourced synergists and satellite trigger points.
-5. Source access: this environment blocks most medical sites, and the web-fetch tool cannot reach them either. Web search works. Ask Nick before relying on search snippets alone; if a source can't be read, leave the entry out.
+5. Read each source page in full in the session and cite it. The SPEC's area table is a starting point, not the source: each muscle's `refersTo` must come from its own referral pattern, mapped onto the named points in `src/body/points.json`. If a source can't be read, leave the entry out.
+6. Switch the app from `src/data/areas.ts` to `muscles.json`: a tapped point ranks every muscle whose `refersTo` includes it (main first, up to four). Keep the existing list, badges and highlight behaviour. Delete `areas.ts` once nothing uses it.
 
 Done when: the build fails on a bad reference or missing source and passes on the real data.
 
