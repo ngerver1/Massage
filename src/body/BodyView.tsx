@@ -9,6 +9,8 @@ export type BodyViewProps = {
   muscleRanks?: Record<string, number>;
   /** The muscle picked from the list: drawn stronger, others fade back. */
   focusedMuscleId?: string | null;
+  /** Related muscles ("Also check"): drawn with a dashed outline. */
+  relatedMuscleIds?: string[];
   onSelectPoint: (id: string) => void;
   /** Tap radius in on-screen pixels; converted to image pixels at the current size. */
   tapRadiusPx?: number;
@@ -22,6 +24,7 @@ export function BodyView({
   highlightedMuscleIds,
   muscleRanks = {},
   focusedMuscleId = null,
+  relatedMuscleIds = [],
   onSelectPoint,
   tapRadiusPx = 22,
   label,
@@ -29,6 +32,9 @@ export function BodyView({
   const art = ART.views[view];
   const selected = selectedPointId ? pointById(selectedPointId) : null;
   const muscles = MUSCLE_IDS.filter((id) => ART.muscles[id].view === view && highlightedMuscleIds.includes(id));
+  const related = MUSCLE_IDS.filter(
+    (id) => ART.muscles[id].view === view && relatedMuscleIds.includes(id) && !highlightedMuscleIds.includes(id),
+  );
 
   const onPointerUp = (event: PointerEvent<SVGSVGElement>) => {
     if ((event.target as Element).closest('[data-ignore-tap]')) return;
@@ -53,6 +59,9 @@ export function BodyView({
     >
       <image href={`${import.meta.env.BASE_URL}${art.src}`} width={art.width} height={art.height} />
       <g className="muscles" aria-hidden="true">
+        {related.map((id) => (
+          <path key={id} id={`muscle-${id}`} className="muscle muscle--related" d={ART.muscles[id].d} fillRule="evenodd" />
+        ))}
         {muscles.map((id) => (
           <path
             key={id}
