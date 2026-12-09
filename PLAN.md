@@ -29,7 +29,7 @@ Status: done (PR #3, merged 9 Dec 2026). `src/data/areas.ts` maps 21 of the 54 p
 
 ## Milestone 2: Data and first muscles
 
-Status: not started. Run it as a **local** Claude Code session on Nick's PC: this cloud environment blocks the medical sites it needs (PainScience, PubMed Central, Wikipedia, Massage Today, FPnotebook all fail here).
+Status: built; PR open. All 11 muscles are filled in from pages read in the session (PainScience, Niel Asher Education, a PMC referral table, a Eur J Pain abstract, Human Kinetics excerpts, MyHealth Alberta and HealthLink BC stretch sheets, Summit Orthopedics, Physitrack); none dropped. `refersTo` strength: a zone is `spillover` only where a source calls it slight, overspill, diffuse, "in some cases" or "can also"; otherwise `main`. `related` lists only links a source states (shared action = synergist; knots that come together or sit in the pain zone = satellite), and only between these 11 muscles. Most medical sites were readable from a local machine (PMC needed a real browser).
 
 1. `src/data/schema.ts`: Zod schema for `Muscle` as in SPEC.md (with `refersTo` and `related`).
 2. `scripts/validate-data.ts` (run with `tsx`) before `vite build`. Fails on: a muscle with no sources or a source without a title or `https` URL; a muscle id not in `art.json`; a `refersTo.pointId` not in `points.json`; a `related.muscleId` that doesn't exist; duplicate ids.
