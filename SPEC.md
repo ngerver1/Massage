@@ -17,6 +17,14 @@ Exported from the original spec (PDF). The decisions below were made after it wa
 | D7 | **"Mobile wad"** (extensor carpi radialis longus and brevis, and brachioradialis) is one muscle entry. | The content table groups them as one candidate. |
 | D8 | In production, **an area with no content yet is greyed out** with "Coming soon", not hidden. | Milestones 2 and 3 deploy with only three areas filled in. |
 | D9 | If no source can be found for a muscle–area link (anterior deltoid → front of shoulder, supinator → outer elbow, quadratus plantae → heel and arch), **that muscle is dropped from that area** and the drop is noted in the PR. | Every entry needs a source (D3). |
+| D10 | **Anatomical detail is wanted.** The original "zones only, no anatomical detail" rule is dropped. | Nick wants to be very specific about where it hurts. |
+| D11 | **Muscle-first data model.** Each muscle lists the pain points it refers to (main or spillover); the app works out the candidates for a tapped point. The 10 hand-written area lists are replaced. | Specific points scale without a hand-written list per point. |
+| D12 | **~54 named pain points** (`src/body/points.json`), each anchored to a bone landmark (for example "Outer elbow" = lateral epicondyle) and mirrored to both sides. Tapping picks the nearest point. Pinch-to-zoom is on. | Specificity, while keeping two taps. |
+| D13 | **Muscle systems.** Each muscle lists related muscles: synergists (share its job, can take the load) and satellite trigger points. Cards show them as "Also check", sourced like everything else. | Massaging one muscle can leave another overloaded. |
+| D14 | **Art from BodyParts3D** (© DBCLS, CC BY 4.0, via the `@dagno/anatomy-model` npm package), rendered by `scripts/art/`. The skin is the base illustration; each muscle's true outline is projected onto the same view. Genitals are smoothed out; muscle borders are not drawn until a muscle is highlighted. Supersedes D1's simple silhouette and D2's drawn sole: front and back stay side by side, with a rendered soles inset. | The first two art sources (a stylised mannequin, then the ecorche-body model) were too vague or mislabelled most trunk and neck muscles. |
+| D15 | **Every muscle shape is verified**: `scripts/art/check_attachments.py` confirms each muscle reaches its origin and insertion bones (28 of 28 within 12 mm). Quadratus lumborum and temporalis are not in BodyParts3D; they are drawn from their bony attachments and marked as drawn. | The shapes carry the app's accuracy as much as the text does. |
+| D16 | **Area list brought forward** from milestone 5: the bottom panel lists every pain point by region, and a Muscles tab shows each muscle's shape for checking. | The list labels the points before you tap. |
+| D17 | Logging which targets helped is **later**, not v1. | Nick's call. |
 
 ## Overview
 
@@ -47,7 +55,7 @@ A tap on the body (or a pick from the area list) highlights the ranked targets s
 
 ## v1 content: 10 pain areas
 
-v1 ships 10 pain areas with 3–4 candidate muscles each. The lists were checked against published referral patterns (sources below the table). Seven areas held up as drafted or with small changes, and three were corrected. Three muscle–area links still need a better source (see D9).
+Under D11 these area lists become the starting point for each muscle's `refersTo` list rather than the app's data model. v1 ships 10 pain areas with 3–4 candidate muscles each. The lists were checked against published referral patterns (sources below the table). Seven areas held up as drafted or with small changes, and three were corrected. Three muscle–area links still need a better source (see D9).
 
 | # | Pain area | Where it's tapped | Candidate muscles, most likely first | Check result |
 |---|---|---|---|---|
@@ -85,71 +93,49 @@ Two things the data must capture that the table can't:
 
 ## Data model
 
-All content lives in two JSON files, `regions.json` and `muscles.json`, validated with a Zod schema at build time so a missing source or a bad reference fails the build. Muscles are defined once and referenced by id, because one muscle (for example gluteus medius) refers to several areas.
+Content lives in `src/data/muscles.json`, validated with a Zod schema at build time so a missing source or a bad reference fails the build. Pain points and muscle shapes come from the art pipeline (`src/body/points.json`, `src/body/art.json`), and the validator checks every reference against them.
 
 ```ts
 type Source = { title: string; url: string };
 
-type Region = {
-  id: string;            // "lower-back"
-  label: string;         // "Lower back"
-  svgZoneIds: string[];  // ids of the tappable paths in the body SVGs (D4)
-  targets: { muscleId: string; rank: 1 | 2 | 3 | 4 }[]; // 1 = most likely
-  sources: Source[];     // where the muscle list for this area comes from; at least one
-};
-
 type Muscle = {
-  id: string;            // "quadratus-lumborum"
+  id: string;            // "quadratus-lumborum"; must exist in art.json
   name: string;          // "Quadratus lumborum"
   plainName: string;     // "Deep muscle beside the lower spine"
-  svgZoneIds: string[];  // highlight paths in the body SVGs (either view)
   findIt: string;        // one line: how to locate it
   massage: { tool: "fingers" | "ball" | "roller"; cue: string; duration: string };
   stretch: { name: string; cue: string; hold: string };
   gentleOnly: boolean;   // near vessels/nerves: no hard pressure, stretch shown first
-  sources: Source[];     // at least one, required
+  refersTo: { pointId: string; strength: "main" | "spillover" }[]; // pain points it refers to
+  related: { muscleId: string; kind: "synergist" | "satellite"; note: string }[];
+  sources: Source[];     // at least one; every claim above comes from these
 };
 ```
 
-Worked example of one muscle entry (content still to be checked against its source when drafted):
-
-```json
-{
-  "id": "quadratus-lumborum",
-  "name": "Quadratus lumborum",
-  "plainName": "Deep muscle beside the lower spine",
-  "svgZoneIds": ["muscle-ql"],
-  "findIt": "In the gap between the bottom rib and the top of the hip bone, just outside the spinal muscles.",
-  "massage": { "tool": "ball", "cue": "Lie on your back, ball under the gap, lean slightly towards that side.", "duration": "60–90 s per side" },
-  "stretch": { "name": "Standing side bend", "cue": "Arm overhead, lean away from the sore side.", "hold": "30 s, 2–3 times" },
-  "gentleOnly": false,
-  "sources": [{ "title": "PainScience trigger points index", "url": "https://www.painscience.com/index-trigger-points.php" }]
-}
-```
+For a tapped point, the candidates are every muscle whose `refersTo` includes it: main referrers first, then spillover, up to four. `related` drives "Also check" on each card.
 
 ## UI and body visual
 
-One screen, two bodies. Front and back are simplified silhouettes in SVG, side by side (D1), with a sole-of-foot inset beside the back body's feet (D2). Every pain area and every target muscle is its own named path; the app styles paths by id, never by position.
+One screen. Front and back bodies side by side, with the soles inset beside the back body's feet (D14). The art is a rendered image per view; pain points, highlights and tap handling are SVG on top, addressed by id.
 
 **Body states**
 
-| State | Pain area | Targets | Everything else |
+| State | Pain point | Muscles | Everything else |
 |---|---|---|---|
-| Idle | Faint outline, tappable | Hidden | Neutral fill |
-| Area tapped | Red tint | Accent fill, numbered 1–4 by rank | Dimmed |
-| Target selected | Red tint | Selected target pulses; others stay accent | Dimmed |
+| Idle | Small faint markers on every point | Hidden | Plain body |
+| Point tapped | Red marker, both sides | Candidates drawn in their true shape: accent fill, solid outline, numbered by rank | Unchanged |
+| Muscle selected | Red marker | Selected muscle pulses; related muscles shown in a third, dashed style | Unchanged |
 
 **Layout (portrait phone)**
 
-- Top: title, and a "Pick area from a list" button for anyone who can't tap the right spot.
-- Middle: front and back bodies side by side, about 60% of screen height, labelled "Front" and "Back". Pinch-to-zoom off in v1.
-- Bottom sheet: list of targets in rank order (plain name, then Latin name). Tapping one opens its card: find it, massage cue with tool and duration, stretch with hold time, and a "gentle only" warning where flagged.
-- The current area and card live in the URL hash, so Android's back gesture closes a card instead of leaving the app.
-- Small zones (temples, front of knee, heel) get invisible padded tap areas larger than the drawn zone.
+- Top: title.
+- Middle: front and back bodies, about 60% of screen height, labelled "Front" and "Back", soles inset bottom right. Pinch to zoom, drag to pan, double-tap to reset.
+- Bottom panel: the selected point, then tabs: "Pain points" (every point grouped by region; the full flow works without touching the body) and, from milestone 3, the ranked muscles with their cards.
+- The current point and card live in the URL hash, so Android's back gesture closes a card instead of leaving the app.
 
-**Body artwork.** An original, stylised silhouette built from simple rounded shapes (zones only, no anatomical detail). Don't trace Travell & Simons or app diagrams: they are copyrighted.
+**Accessibility.** Every point is a labelled button reachable by keyboard; the list path works without the body; highlights differ from pain markers in outline style as well as colour; pulsing respects reduced-motion settings.
 
-**Accessibility.** Every zone has an aria-label and can be reached with the keyboard, the list path works without the body, and the accent and red stay distinguishable for colour-blind users (outline styles differ as well as fills). Pulsing respects reduced-motion settings.
+**Credits.** BodyParts3D (© The Database Center for Life Science, CC BY 4.0) is credited in the app.
 
 ## Tech stack and hosting
 
@@ -169,12 +155,14 @@ Vite + React + TypeScript, a static build deployed to GitHub Pages by a GitHub A
 
 ```
 src/
-  data/regions.json
   data/muscles.json
   data/schema.ts        # Zod schemas + types
-  body/BodyFront.tsx    # SVG, one path per zone
-  body/BodyBack.tsx     # includes the sole inset
-  body/zones.ts         # every tap zone id, with its area
+  body/art.json         # generated: view images, traced muscle outlines
+  body/points.json      # generated: named pain points, from bone landmarks
+  body/BodyView.tsx     # one view: image + highlights + point markers
+  body/BodyMap.tsx      # front, back and soles, with pinch zoom
+public/body/            # generated: front, back and sole images
+scripts/art/            # renders the art from BodyParts3D, checks muscle attachments
   components/TargetSheet.tsx
   components/MuscleCard.tsx
   App.tsx
@@ -196,17 +184,18 @@ The biggest risk in this app is plausible but wrong content, not code. A made-up
 
 ## Build milestones
 
-Five milestones, each a separate Claude Code session ending in a pull request; merging it deploys. Milestone 2 proves the whole loop on three areas before any time goes into the other seven.
+Each milestone is a Claude Code session ending in a pull request; merging it deploys.
 
 | # | Milestone | Done when |
 |---|---|---|
-| 1 | Skeleton and deploy | Vite app live on GitHub Pages from Actions; front and back SVG bodies (with sole inset) render side by side with all 10 tap areas; tapping shows and logs the zone id |
-| 2 | Data and first three areas | Zod schema and `validate-data` script in place; lower back, between the shoulder blades and back of neck entries drafted from cited sources; build fails on a missing source or bad reference |
-| 3 | Highlight and cards | Tapping an area tints it, highlights ranked targets on both bodies, and opens the bottom sheet and muscle cards |
-| 4 | Remaining seven areas | All 10 areas have content, every entry citing a source |
-| 5 | PWA and polish | Installs to the Android home screen, works in airplane mode, list-picker path works, aria-labels on every zone |
+| 1 | Skeleton and deploy | Done: Vite app live on GitHub Pages from Actions |
+| 1b | Anatomical art and pain points | BodyParts3D art in the app, ~54 named points, pinch zoom, point list, muscle shapes verified and viewable |
+| 2 | Data and first muscles | Zod schema and validator; the 11 muscles behind lower back, between the shoulder blades and back of neck, each with `refersTo`, `related` and sources; build fails on a missing source or bad reference |
+| 3 | Highlights and cards | Tapping a point highlights its ranked muscles in their true shapes, opens the cards, and shows "Also check" |
+| 4 | Remaining muscles | All 30 muscles filled in |
+| 5 | PWA and polish | Installs to the Android home screen, works in airplane mode |
 
-Prompt to start each later milestone in Claude Code: "Read SPEC.md, CLAUDE.md and PLAN.md. Build milestone N only."
+Prompt to start each milestone in Claude Code: "Read SPEC.md, CLAUDE.md and PLAN.md. Build milestone N only."
 
 ## Out of scope for v1
 
@@ -218,7 +207,7 @@ Prompt to start each later milestone in Claude Code: "Read SPEC.md, CLAUDE.md an
 **Later ideas**
 
 - Red-flag safety screen: 3–5 yes/no questions per area before targets show, routing to a GP, physio or 000 (lists to be checked against Healthdirect).
-- A log of which targets helped, so rankings adapt to you over time.
+- A log of which targets helped ("after working X, Y hurt"), so rankings adapt to you over time.
 - A routine timer that steps through massage and stretch with countdowns, like cook mode.
 - Left/right sides as separate zones.
 - A watch or Kindle quick-view of your saved routines.

@@ -1,20 +1,20 @@
 import { useState } from 'react';
-import { BodyBack } from './body/BodyBack';
-import { BodyFront } from './body/BodyFront';
-import { areaLabel, zoneById, type AreaId, type ZoneId } from './body/zones';
+import { BodyMap } from './body/BodyMap';
+import { ART, MUSCLE_IDS, groupedPoints, muscleTitle, pointById } from './body/art';
 
-type Tap = { zoneId: ZoneId; areaId: AreaId };
+type Tab = 'points' | 'muscles';
 
 export function App() {
-  const [tap, setTap] = useState<Tap | null>(null);
+  const [pointId, setPointId] = useState<string | null>(null);
+  const [muscleId, setMuscleId] = useState<string | null>(null);
+  const [tab, setTab] = useState<Tab>('points');
+  const point = pointId ? pointById(pointId) : null;
 
-  const onTap = (zoneId: ZoneId) => {
-    const { areaId } = zoneById(zoneId);
-    console.log('[pain-map] tapped zone', zoneId, `(${areaId})`);
-    setTap({ zoneId, areaId });
+  const selectPoint = (id: string) => {
+    console.log('[pain-map] point', id);
+    setPointId(id);
+    setTab('points');
   };
-
-  const bodyProps = { activeAreaId: tap?.areaId ?? null, onTap };
 
   return (
     <div className="app">
@@ -23,30 +23,73 @@ export function App() {
         <p className="app__hint">Tap where it hurts</p>
       </header>
 
-      <main className="bodies">
-        <figure className="body">
-          <figcaption>Front</figcaption>
-          <BodyFront {...bodyProps} />
-        </figure>
-        <figure className="body">
-          <figcaption>Back</figcaption>
-          <BodyBack {...bodyProps} />
-        </figure>
-      </main>
+      <BodyMap
+        selectedPointId={pointId}
+        highlightedMuscleIds={muscleId ? [muscleId] : []}
+        onSelectPoint={selectPoint}
+      />
 
       <section className="sheet" aria-live="polite">
-        {tap ? (
-          <>
-            <h2 className="sheet__title">{areaLabel(tap.areaId)}</h2>
-            <p className="sheet__meta">
-              Zone <code>{tap.zoneId}</code>
-            </p>
-            <p className="sheet__note">Muscle targets arrive in milestone 3.</p>
-          </>
+        {point ? (
+          <div className="sheet__selection">
+            <h2 className="sheet__title">{point.label}</h2>
+            <p className="sheet__note">Muscles to work on arrive in milestone 3.</p>
+          </div>
+        ) : null}
+
+        <div className="tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={tab === 'points'} onClick={() => setTab('points')}>
+            Pain points
+          </button>
+          <button type="button" role="tab" aria-selected={tab === 'muscles'} onClick={() => setTab('muscles')}>
+            Muscles
+          </button>
+        </div>
+
+        {tab === 'points' ? (
+          <div className="list">
+            {groupedPoints().map(({ group, points }) => (
+              <section key={group}>
+                <h3 className="list__group">{group}</h3>
+                <div className="chips">
+                  {points.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className="chip"
+                      aria-pressed={p.id === pointId}
+                      onClick={() => selectPoint(p.id)}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            ))}
+          </div>
         ) : (
-          <p className="sheet__note">Tap an area on either body. Its zone id shows here.</p>
+          <div className="list">
+            <p className="sheet__note">Tap a muscle to see its shape on the body.</p>
+            <div className="chips">
+              {MUSCLE_IDS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  className="chip"
+                  aria-pressed={id === muscleId}
+                  onClick={() => setMuscleId(id === muscleId ? null : id)}
+                >
+                  {muscleTitle(id)}
+                  {ART.muscles[id].source === 'drawn' ? ' *' : ''}
+                </button>
+              ))}
+            </div>
+            <p className="sheet__fine">* Not in the scan data; drawn from its bony attachments.</p>
+          </div>
         )}
+
         <p className="sheet__footer">Suggestions to try, not a diagnosis.</p>
+        <p className="sheet__fine">{ART.credit}</p>
       </section>
     </div>
   );

@@ -7,8 +7,6 @@
   --body-fill: #e6e0d7;
   --body-outline: #a99f92;
 
-  --zone-fill: rgba(140, 129, 116, 0.08);
-  --zone-stroke: #8c8174;
 
   /* Pain area: red tint with a dashed outline. Targets (milestone 3) use the accent with a solid outline,
      so the two differ in outline style as well as colour. */
@@ -60,15 +58,28 @@ body {
   font-size: 0.9rem;
 }
 
-/* Two bodies side by side, about 60% of the screen height. */
-.bodies {
-  display: flex;
-  gap: 6px;
+/* Two bodies side by side, about 60% of the screen height. Pinch to zoom inside the frame. */
+.body-map {
+  position: relative;
   height: 60vh;
   height: 60dvh;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.body-map__inner {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0 0;
+  will-change: transform;
 }
 
 .body {
+  position: relative;
   display: flex;
   flex: 1 1 0;
   flex-direction: column;
@@ -77,7 +88,7 @@ body {
 }
 
 .body figcaption {
-  padding: 2px 0 2px;
+  padding: 2px 0;
   color: var(--muted);
   font-size: 0.75rem;
   font-weight: 600;
@@ -90,63 +101,78 @@ body {
   flex: 1 1 auto;
   width: 100%;
   min-height: 0;
-  touch-action: manipulation;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
 
-.silhouette__outline {
-  fill: var(--body-outline);
-  stroke: var(--body-outline);
-  stroke-width: 3;
-  stroke-linejoin: round;
+.sole-inset {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 34%;
+  padding: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px dashed var(--body-outline);
+  border-radius: 8px;
 }
 
-.silhouette__fill {
-  fill: var(--body-fill);
+.sole-inset .body-svg {
+  display: block;
+  height: auto;
 }
 
-.inset__frame {
-  fill: var(--surface);
-  stroke: var(--body-outline);
-  stroke-dasharray: 3 3;
-}
-
-.inset__label {
-  fill: var(--muted);
-  font-size: 12px;
+.sole-inset__label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.65rem;
   font-weight: 600;
-  text-anchor: middle;
+  text-align: center;
 }
 
-.zone {
+.body-map__hint,
+.body-map__reset {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.body-map__reset {
+  padding: 4px 10px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--body-outline);
+  border-radius: 999px;
+}
+
+.point {
+  fill: rgba(255, 255, 255, 0.75);
+  stroke: rgba(120, 100, 90, 0.7);
+  stroke-width: 1.5px;
+  vector-effect: non-scaling-stroke;
   cursor: pointer;
   outline: none;
 }
 
-.zone__hit {
-  fill: transparent;
-  stroke: none;
+.point--selected {
+  fill: var(--pain);
+  stroke: #fff;
+  stroke-width: 2px;
 }
 
-.zone__shape {
-  fill: var(--zone-fill);
-  stroke: var(--zone-stroke);
-  stroke-width: 1;
-  stroke-dasharray: 3 2;
-}
-
-.zone--active .zone__shape {
-  fill: var(--pain-fill);
-  stroke: var(--pain);
-  stroke-width: 1.6;
-  stroke-dasharray: 4 2;
-}
-
-.zone:focus-visible .zone__shape {
+.point:focus-visible {
   stroke: var(--ink);
-  stroke-width: 2;
-  stroke-dasharray: none;
+  stroke-width: 3px;
+}
+
+/* Highlighted muscle: accent fill with a solid outline (pain points use red), so they differ by more than colour. */
+.muscle {
+  fill: rgba(29, 95, 209, 0.38);
+  stroke: var(--accent);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
 }
 
 .sheet {
@@ -173,6 +199,63 @@ body {
 .sheet__meta code {
   color: var(--ink);
   font-size: 0.85rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  margin: 10px 0 8px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 8px;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  background: var(--bg);
+  border: 0;
+  border-radius: 10px;
+}
+
+.tabs button[aria-selected='true'] {
+  color: var(--surface);
+  background: var(--ink);
+}
+
+.list__group {
+  margin: 10px 0 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  padding: 7px 11px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  background: var(--bg);
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.chip[aria-pressed='true'] {
+  color: #fff;
+  background: var(--accent);
+}
+
+.sheet__fine {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.7rem;
 }
 
 .sheet__footer {

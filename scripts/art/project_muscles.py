@@ -60,8 +60,43 @@ def main(model_dir, render_dir):
     def sole_xy(pos):
         return np.c_[(pos[:, 0] - sole_lo[0]) * sole_scale, (sole_hi[2] - pos[:, 2]) * sole_scale]
 
+    def bone(name):
+        return atlas.mesh([p for p in atlas.find(name) if p["system"] == "skeletal"][0]["id"])[0]
+
+    def drawn_polygons(mid):
+        """Landmark-built shapes (right side, metres); mirrored for the left."""
+        if mid == "quadratus-lumborum":
+            rib = bone("right twelfth rib")
+            hip = bone("right hip bone")
+            lumbar = np.vstack([bone(f"{n} lumbar vertebra") for n in ("first", "second", "third", "fourth")])
+            tp = np.abs(lumbar[:, 0]).max()  # transverse process tips
+            rib_low = rib[(rib[:, 0] > -0.07) & (rib[:, 0] < -0.02)][:, 1].min()
+
+            def crest(x):
+                near = hip[np.abs(hip[:, 0] - x) < 0.006]
+                return near[:, 1].max()
+
+            poly = [(-tp, rib_low + 0.004), (-0.068, rib_low), (-0.088, crest(-0.088)), (-0.07, crest(-0.07)), (-tp, crest(-tp) + 0.01)]
+        elif mid == "temporalis":
+            zyg = bone("right zygomatic bone")
+            top = zyg[:, 1].max()
+            poly = [(-0.057, top - 0.004), (-0.073, top), (-0.077, top + 0.04), (-0.071, top + 0.078), (-0.058, top + 0.072), (-0.051, top + 0.035)]
+        else:
+            raise KeyError(mid)
+        poly = np.array(poly)
+        return [poly, poly * np.array([-1, 1])]
+
     masks = {}
     for mid, m in spec.items():
+        if "drawn" in m:
+            img = Image.new("L", (W, H), 0)
+            d = ImageDraw.Draw(img)
+            for poly in drawn_polygons(mid):
+                xy = to_view(np.c_[poly, np.zeros(len(poly))], m["view"], meta)
+                d.polygon([tuple(p) for p in xy], fill=255)
+            masks[mid] = np.asarray(img) > 0
+            print(f"{mid:26s} {m['view']:5s} {masks[mid].sum():7d} px (drawn)")
+            continue
         size = (sole_w, SOLE_PX) if m["view"] == "sole" else (W, H)
         img = Image.new("L", size, 0)
         for pid in m["parts"]:

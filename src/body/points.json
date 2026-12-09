@@ -1,0 +1,850 @@
+[
+ {
+  "id": "forehead",
+  "label": "Forehead",
+  "group": "Head and neck",
+  "view": "front",
+  "spots": [
+   [
+    480.8,
+    122.0
+   ]
+  ]
+ },
+ {
+  "id": "temple",
+  "label": "Temple",
+  "group": "Head and neck",
+  "view": "front",
+  "spots": [
+   [
+    391.2,
+    146.0
+   ],
+   [
+    590.7,
+    146.0
+   ]
+  ]
+ },
+ {
+  "id": "jaw",
+  "label": "Jaw angle",
+  "group": "Head and neck",
+  "view": "front",
+  "spots": [
+   [
+    432.8,
+    297.7
+   ],
+   [
+    549.1,
+    297.7
+   ]
+  ]
+ },
+ {
+  "id": "side-neck",
+  "label": "Side of neck",
+  "group": "Head and neck",
+  "view": "front",
+  "spots": [
+   [
+    426.1,
+    348.5
+   ],
+   [
+    555.8,
+    348.5
+   ]
+  ]
+ },
+ {
+  "id": "back-head",
+  "label": "Back of head",
+  "group": "Head and neck",
+  "view": "back",
+  "spots": [
+   [
+    514.9,
+    193.6
+   ]
+  ]
+ },
+ {
+  "id": "skull-base",
+  "label": "Base of skull",
+  "group": "Head and neck",
+  "view": "back",
+  "spots": [
+   [
+    555.4,
+    267.8
+   ],
+   [
+    423.1,
+    267.8
+   ]
+  ]
+ },
+ {
+  "id": "back-neck",
+  "label": "Back of neck",
+  "group": "Head and neck",
+  "view": "back",
+  "spots": [
+   [
+    529.3,
+    327.9
+   ],
+   [
+    449.2,
+    327.9
+   ]
+  ]
+ },
+ {
+  "id": "top-shoulder",
+  "label": "Top of shoulder",
+  "group": "Shoulder and upper back",
+  "view": "back",
+  "spots": [
+   [
+    601.8,
+    411.2
+   ],
+   [
+    376.8,
+    411.2
+   ]
+  ]
+ },
+ {
+  "id": "front-shoulder",
+  "label": "Front of shoulder",
+  "group": "Shoulder and upper back",
+  "view": "front",
+  "spots": [
+   [
+    293.4,
+    495.0
+   ],
+   [
+    688.5,
+    495.0
+   ]
+  ]
+ },
+ {
+  "id": "side-shoulder",
+  "label": "Side of shoulder",
+  "group": "Shoulder and upper back",
+  "view": "front",
+  "spots": [
+   [
+    232.7,
+    522.0
+   ],
+   [
+    749.2,
+    522.0
+   ]
+  ]
+ },
+ {
+  "id": "back-shoulder",
+  "label": "Back of shoulder",
+  "group": "Shoulder and upper back",
+  "view": "back",
+  "spots": [
+   [
+    700.3,
+    508.5
+   ],
+   [
+    278.2,
+    508.5
+   ]
+  ]
+ },
+ {
+  "id": "shoulder-blade-top",
+  "label": "Top corner of shoulder blade",
+  "group": "Shoulder and upper back",
+  "view": "back",
+  "spots": [
+   [
+    593.2,
+    449.4
+   ],
+   [
+    385.3,
+    449.4
+   ]
+  ]
+ },
+ {
+  "id": "between-blades",
+  "label": "Between the shoulder blades",
+  "group": "Shoulder and upper back",
+  "view": "back",
+  "spots": [
+   [
+    557.4,
+    553.3
+   ],
+   [
+    421.1,
+    553.3
+   ]
+  ]
+ },
+ {
+  "id": "over-blade",
+  "label": "Over the shoulder blade",
+  "group": "Shoulder and upper back",
+  "view": "back",
+  "spots": [
+   [
+    698.6,
+    535.7
+   ],
+   [
+    279.9,
+    535.7
+   ]
+  ]
+ },
+ {
+  "id": "collarbone",
+  "label": "Below the collarbone",
+  "group": "Shoulder and upper back",
+  "view": "front",
+  "spots": [
+   [
+    387.1,
+    493.6
+   ],
+   [
+    594.8,
+    493.6
+   ]
+  ]
+ },
+ {
+  "id": "chest",
+  "label": "Chest",
+  "group": "Chest and abdomen",
+  "view": "front",
+  "spots": [
+   [
+    398.3,
+    577.9
+   ],
+   [
+    583.6,
+    577.9
+   ]
+  ]
+ },
+ {
+  "id": "breastbone",
+  "label": "Breastbone",
+  "group": "Chest and abdomen",
+  "view": "front",
+  "spots": [
+   [
+    492.7,
+    604.8
+   ]
+  ]
+ },
+ {
+  "id": "side-ribs",
+  "label": "Side of ribs",
+  "group": "Chest and abdomen",
+  "view": "front",
+  "spots": [
+   [
+    317.4,
+    712.7
+   ],
+   [
+    664.5,
+    712.7
+   ]
+  ]
+ },
+ {
+  "id": "lower-abdomen",
+  "label": "Lower abdomen",
+  "group": "Chest and abdomen",
+  "view": "front",
+  "spots": [
+   [
+    445.6,
+    1052.9
+   ],
+   [
+    536.3,
+    1052.9
+   ]
+  ]
+ },
+ {
+  "id": "mid-back",
+  "label": "Mid back beside spine",
+  "group": "Lower back",
+  "view": "back",
+  "spots": [
+   [
+    537.1,
+    664.7
+   ],
+   [
+    441.4,
+    664.7
+   ]
+  ]
+ },
+ {
+  "id": "lower-back-spine",
+  "label": "Lower back beside spine",
+  "group": "Lower back",
+  "view": "back",
+  "spots": [
+   [
+    538.4,
+    918.1
+   ],
+   [
+    440.1,
+    918.1
+   ]
+  ]
+ },
+ {
+  "id": "flank",
+  "label": "Side of lower back",
+  "group": "Lower back",
+  "view": "back",
+  "spots": [
+   [
+    625.7,
+    913.3
+   ],
+   [
+    352.9,
+    913.3
+   ]
+  ]
+ },
+ {
+  "id": "pelvic-rim",
+  "label": "Top of the pelvis",
+  "group": "Lower back",
+  "view": "back",
+  "spots": [
+   [
+    625.9,
+    955.5
+   ],
+   [
+    352.7,
+    955.5
+   ]
+  ]
+ },
+ {
+  "id": "sacrum",
+  "label": "Sacrum",
+  "group": "Lower back",
+  "view": "back",
+  "spots": [
+   [
+    490.0,
+    1067.4
+   ]
+  ]
+ },
+ {
+  "id": "si-joint",
+  "label": "Beside the sacrum",
+  "group": "Lower back",
+  "view": "back",
+  "spots": [
+   [
+    550.6,
+    1053.9
+   ],
+   [
+    427.9,
+    1053.9
+   ]
+  ]
+ },
+ {
+  "id": "upper-buttock",
+  "label": "Upper outer buttock",
+  "group": "Hip and buttock",
+  "view": "back",
+  "spots": [
+   [
+    652.8,
+    1043.2
+   ],
+   [
+    325.7,
+    1043.2
+   ]
+  ]
+ },
+ {
+  "id": "mid-buttock",
+  "label": "Centre of buttock",
+  "group": "Hip and buttock",
+  "view": "back",
+  "spots": [
+   [
+    590.7,
+    1153.3
+   ],
+   [
+    387.8,
+    1153.3
+   ]
+  ]
+ },
+ {
+  "id": "sit-bone",
+  "label": "Sit bone",
+  "group": "Hip and buttock",
+  "view": "back",
+  "spots": [
+   [
+    544.9,
+    1226.2
+   ],
+   [
+    433.6,
+    1226.2
+   ]
+  ]
+ },
+ {
+  "id": "outer-hip",
+  "label": "Outer hip",
+  "group": "Hip and buttock",
+  "view": "back",
+  "spots": [
+   [
+    691.5,
+    1198.8
+   ],
+   [
+    287.0,
+    1198.8
+   ]
+  ]
+ },
+ {
+  "id": "front-hip",
+  "label": "Front of hip",
+  "group": "Hip and buttock",
+  "view": "front",
+  "spots": [
+   [
+    331.9,
+    1091.8
+   ],
+   [
+    650.0,
+    1091.8
+   ]
+  ]
+ },
+ {
+  "id": "groin",
+  "label": "Groin",
+  "group": "Hip and buttock",
+  "view": "front",
+  "spots": [
+   [
+    410.9,
+    1216.4
+   ],
+   [
+    571.0,
+    1216.4
+   ]
+  ]
+ },
+ {
+  "id": "front-upper-arm",
+  "label": "Front of upper arm",
+  "group": "Arm",
+  "view": "front",
+  "spots": [
+   [
+    253.6,
+    622.4
+   ],
+   [
+    728.3,
+    622.4
+   ]
+  ]
+ },
+ {
+  "id": "back-upper-arm",
+  "label": "Back of upper arm",
+  "group": "Arm",
+  "view": "back",
+  "spots": [
+   [
+    726.6,
+    622.4
+   ],
+   [
+    251.9,
+    622.4
+   ]
+  ]
+ },
+ {
+  "id": "outer-elbow",
+  "label": "Outer elbow",
+  "group": "Arm",
+  "view": "back",
+  "spots": [
+   [
+    814.0,
+    832.5
+   ],
+   [
+    164.6,
+    832.5
+   ]
+  ]
+ },
+ {
+  "id": "inner-elbow",
+  "label": "Inner elbow",
+  "group": "Arm",
+  "view": "front",
+  "spots": [
+   [
+    251.2,
+    840.0
+   ],
+   [
+    730.7,
+    840.0
+   ]
+  ]
+ },
+ {
+  "id": "back-forearm",
+  "label": "Back of forearm",
+  "group": "Arm",
+  "view": "back",
+  "spots": [
+   [
+    816.6,
+    916.3
+   ],
+   [
+    161.9,
+    916.3
+   ]
+  ]
+ },
+ {
+  "id": "front-forearm",
+  "label": "Front of forearm",
+  "group": "Arm",
+  "view": "front",
+  "spots": [
+   [
+    174.4,
+    1000.1
+   ],
+   [
+    807.5,
+    1000.1
+   ]
+  ]
+ },
+ {
+  "id": "wrist",
+  "label": "Wrist",
+  "group": "Arm",
+  "view": "back",
+  "spots": [
+   [
+    834.8,
+    1167.8
+   ],
+   [
+    143.8,
+    1167.8
+   ]
+  ]
+ },
+ {
+  "id": "front-thigh",
+  "label": "Front of thigh",
+  "group": "Thigh and knee",
+  "view": "front",
+  "spots": [
+   [
+    367.5,
+    1432.8
+   ],
+   [
+    614.4,
+    1432.8
+   ]
+  ]
+ },
+ {
+  "id": "above-kneecap",
+  "label": "Above the kneecap",
+  "group": "Thigh and knee",
+  "view": "front",
+  "spots": [
+   [
+    379.4,
+    1646.0
+   ],
+   [
+    602.5,
+    1646.0
+   ]
+  ]
+ },
+ {
+  "id": "inner-thigh",
+  "label": "Inner thigh",
+  "group": "Thigh and knee",
+  "view": "front",
+  "spots": [
+   [
+    448.4,
+    1351.9
+   ],
+   [
+    533.5,
+    1351.9
+   ]
+  ]
+ },
+ {
+  "id": "outer-thigh",
+  "label": "Outer thigh",
+  "group": "Thigh and knee",
+  "view": "back",
+  "spots": [
+   [
+    673.4,
+    1392.4
+   ],
+   [
+    305.1,
+    1392.4
+   ]
+  ]
+ },
+ {
+  "id": "back-thigh",
+  "label": "Back of thigh",
+  "group": "Thigh and knee",
+  "view": "back",
+  "spots": [
+   [
+    599.3,
+    1432.8
+   ],
+   [
+    379.3,
+    1432.8
+   ]
+  ]
+ },
+ {
+  "id": "kneecap",
+  "label": "Kneecap",
+  "group": "Thigh and knee",
+  "view": "front",
+  "spots": [
+   [
+    379.4,
+    1740.4
+   ],
+   [
+    602.5,
+    1740.4
+   ]
+  ]
+ },
+ {
+  "id": "inner-knee",
+  "label": "Inner knee",
+  "group": "Thigh and knee",
+  "view": "front",
+  "spots": [
+   [
+    463.3,
+    1770.1
+   ],
+   [
+    518.6,
+    1770.1
+   ]
+  ]
+ },
+ {
+  "id": "back-knee",
+  "label": "Back of knee",
+  "group": "Thigh and knee",
+  "view": "back",
+  "spots": [
+   [
+    591.1,
+    1722.9
+   ],
+   [
+    387.5,
+    1722.9
+   ]
+  ]
+ },
+ {
+  "id": "shin",
+  "label": "Shin",
+  "group": "Lower leg and foot",
+  "view": "front",
+  "spots": [
+   [
+    390.7,
+    2006.1
+   ],
+   [
+    591.2,
+    2006.1
+   ]
+  ]
+ },
+ {
+  "id": "upper-calf",
+  "label": "Upper calf",
+  "group": "Lower leg and foot",
+  "view": "back",
+  "spots": [
+   [
+    591.1,
+    1884.7
+   ],
+   [
+    387.5,
+    1884.7
+   ]
+  ]
+ },
+ {
+  "id": "lower-calf",
+  "label": "Lower calf",
+  "group": "Lower leg and foot",
+  "view": "back",
+  "spots": [
+   [
+    576.0,
+    2073.5
+   ],
+   [
+    402.5,
+    2073.5
+   ]
+  ]
+ },
+ {
+  "id": "achilles",
+  "label": "Achilles",
+  "group": "Lower leg and foot",
+  "view": "back",
+  "spots": [
+   [
+    577.1,
+    2235.5
+   ],
+   [
+    401.5,
+    2235.5
+   ]
+  ]
+ },
+ {
+  "id": "heel-back",
+  "label": "Back of heel",
+  "group": "Lower leg and foot",
+  "view": "back",
+  "spots": [
+   [
+    577.1,
+    2296.2
+   ],
+   [
+    401.5,
+    2296.2
+   ]
+  ]
+ },
+ {
+  "id": "heel-pad",
+  "label": "Bottom of heel",
+  "group": "Lower leg and foot",
+  "view": "sole",
+  "spots": [
+   [
+    290.4,
+    473.8
+   ],
+   [
+    559.5,
+    473.8
+   ]
+  ]
+ },
+ {
+  "id": "arch",
+  "label": "Arch",
+  "group": "Lower leg and foot",
+  "view": "sole",
+  "spots": [
+   [
+    279.4,
+    310.6
+   ],
+   [
+    570.4,
+    310.6
+   ]
+  ]
+ },
+ {
+  "id": "ball-of-foot",
+  "label": "Ball of foot",
+  "group": "Lower leg and foot",
+  "view": "sole",
+  "spots": [
+   [
+    213.6,
+    147.5
+   ],
+   [
+    636.2,
+    147.5
+   ]
+  ]
+ }
+]

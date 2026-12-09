@@ -76,6 +76,9 @@ def shade(buffers, out_dir, view, skin_id):
     data = np.load(buffers)
     z, n, m = data["z"], data["n"].astype(np.float64), data["m"]
     body = np.isfinite(z)
+    # Smooth faceting from the low-poly skin: blur normals inside the body only.
+    w = blur(body.astype(float), 3) + 1e-9
+    n = np.stack([blur(np.where(body, n[..., k], 0), 3) / w for k in range(3)], axis=-1)
     n = n / (np.linalg.norm(n, axis=2, keepdims=True) + 1e-9)
     n_img = n * np.array([1, -1, 1])  # buffers are y-up; image is y-down
 
@@ -100,11 +103,15 @@ def shade(buffers, out_dir, view, skin_id):
 
     sil = edge_map(body.astype(int))
     depth_step = np.zeros(z.shape, bool)
-    dzx = np.abs(np.diff(zf, axis=1)) > 0.06
-    dzy = np.abs(np.diff(zf, axis=0)) > 0.06
+    dzx = np.abs(np.diff(zf, axis=1)) > 0.035
+    dzy = np.abs(np.diff(zf, axis=0)) > 0.035
     depth_step[:, 1:] |= dzx
     depth_step[1:, :] |= dzy
-    line = sil
+    if view != "sole":
+        depth_step[: int(z.shape[0] * 0.14), :] = False
+    else:
+        depth_step[:] = False  # no inner lines on the face
+    line = sil | (depth_step & body)
     line_a = np.clip(blur(np.asarray(Image.fromarray(line.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(3))) / 255, 0.9) * 1.5, 0, 1)
     rgb = mix(rgb, OUTLINE, line_a)
 
@@ -120,6 +127,8 @@ if __name__ == "__main__":
     src, dst = Path(sys.argv[1]), Path(sys.argv[2])
     skin_id = json.loads(Path(sys.argv[3]).read_text())["skin_id"] if len(sys.argv) > 3 else -1
     dst.mkdir(parents=True, exist_ok=True)
-    for view in ("front", "back"):
+    for view in ("front", "back", "sole"):
+        if not (src / f"{view}-buffers.npz").exists():
+            continue
         shade(src / f"{view}-buffers.npz", dst, view, skin_id)
         print("wrote", dst / f"{view}.png")
