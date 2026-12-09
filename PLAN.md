@@ -46,10 +46,29 @@ Status: built; PR open.
 - Coverage today: every point one of the 11 muscles refers to; the rest say "Not covered yet".
 - Source note: levator scapulae and splenius cervicis also cite a Morningside Acupuncture (NYC clinic) blog on a Squarespace domain. It is named, so it meets the rules, but it is the weakest source; replace it in milestone 4 if a stronger one covers the same claims.
 
-## Milestone 4: Remaining muscles
+## Milestone 4: Regions replace points (cloud)
 
-Status: not started. The other 19 muscles, as in milestone 2. Anterior deltoid, supinator and quadratus plantae need a source for their referral to the original areas (SPEC D9); drop them if none is found.
+Status: next. Runs in the cloud: it needs the art pipeline here, and the source pages already cited in `muscles.json`. Read SPEC D18–D24 first.
 
-## Milestone 5: PWA and polish
+1. **Regions (D18, D24).** Replace `scripts/art/pain_points.py` with a region builder: about 40–50 named, bilateral, non-overlapping shaded areas anchored to bone landmarks, including "Outer knee" (lateral femoral condyle / fibular head area). Output `src/body/regions.json` (`id`, `label`, `group`, `view`, `shape` as SVG path data). Check them on the art at 2× before using them.
+2. **App.** Tapping anywhere inside a region selects it (tint red, both sides); the list groups regions by body area. Remove `points.json` and the point markers.
+3. **Remap the 11 muscles.** Change `refersTo.pointId` to `regionId`, mapping each muscle's published pattern onto regions; check every mapping against the muscle's own cited sources. If a cited page doesn't support a mapping, drop it and note it in the PR.
+4. **New links (D20).** Add `pullsOn` and `worksWith` to the schema and validator. Replace `related` with `worksWith`. Fill them only where a cited source supports them; anything needing new sources waits for milestone 5 or 6. Label "works with" as "worth checking" in the UI.
+5. **Ranking (D21).** Implement the physio order (history first is wired in milestone 5): main referrers and "pulls on" → spillover → "works with" neighbours of those suspects, moved up when several suspects share them. Usually 2–5.
+6. **Tests.** Regions don't overlap and stay inside the body; every region id referenced exists; ranking order; hash round-trip with region ids.
+
+## Milestone 5: Press test and history (local)
+
+Status: not started. Run as a local session (needs medical sites).
+
+1. `pressTest` for each muscle (D22), from sources; the card opens with it: "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next suspect; not sure → treat gently.
+2. `src/data/history.ts` (D23): "This helped" / "Didn't help" on every card, stored in local storage only; helped muscles rank first for that region, labelled "Helped you before".
+3. Card order per SPEC: name → press test → find it → massage → stretch → works with → this helped / didn't help → sources → note.
+
+## Milestone 6: Remaining 19 muscles (local)
+
+Status: not started. Hip and thigh first (tensor fasciae latae, quadriceps, gluteus minimus), then the rest, with `refersTo`, `pullsOn`, `worksWith`, `pressTest` and sources, as in milestone 2. Anterior deltoid, supinator and quadratus plantae need a source for their referral (SPEC D9); drop them if none is found. Replace the Morningside Acupuncture source if a stronger one covers the same claims.
+
+## Milestone 7: Installable, offline, polish
 
 Status: not started. `vite-plugin-pwa` (manifest, icons, precache of the body images), offline check in Playwright, Nick checks the install and airplane mode on his phone; tidy the art's rough edges.
