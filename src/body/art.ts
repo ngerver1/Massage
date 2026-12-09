@@ -65,3 +65,28 @@ export function nearestPoint(view: ViewId, x: number, y: number, maxDistance: nu
   }
   return best;
 }
+
+const badgeCache = new Map<string, [number, number][]>();
+
+/** Where to put a muscle's rank badge: the centre of its largest outline on each side of the body. */
+export function muscleBadgeSpots(id: string): [number, number][] {
+  const cached = badgeCache.get(id);
+  if (cached) return cached;
+  const subpaths = ART.muscles[id].d.split('M').filter(Boolean);
+  const boxes = subpaths.map((sp) => {
+    const nums = sp.match(/-?\d+(\.\d+)?/g)!.map(Number);
+    const xs = nums.filter((_, i) => i % 2 === 0);
+    const ys = nums.filter((_, i) => i % 2 === 1);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    return { cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, area: (x1 - x0) * (y1 - y0) };
+  });
+  const view = ART.views[ART.muscles[id].view];
+  const mid = view.width / 2;
+  const pick = (side: (b: { cx: number }) => boolean) =>
+    boxes.filter(side).sort((a, b) => b.area - a.area)[0];
+  const spots = [pick((b) => b.cx < mid), pick((b) => b.cx >= mid)]
+    .filter(Boolean)
+    .map((b) => [b!.cx, b!.cy] as [number, number]);
+  badgeCache.set(id, spots);
+  return spots;
+}

@@ -4,16 +4,18 @@ import { usePinchZoom } from './usePinchZoom';
 export type BodyMapProps = {
   selectedPointId: string | null;
   highlightedMuscleIds: string[];
+  muscleRanks?: Record<string, number>;
+  focusedMuscleId?: string | null;
   onSelectPoint: (id: string) => void;
 };
 
 /** Front and back bodies side by side, with the soles inset; pinch to zoom, double-tap to reset. */
-export function BodyMap({ selectedPointId, highlightedMuscleIds, onSelectPoint }: BodyMapProps) {
+export function BodyMap({ selectedPointId, highlightedMuscleIds, muscleRanks, focusedMuscleId, onSelectPoint }: BodyMapProps) {
   const zoom = usePinchZoom();
   const select = (id: string) => {
     if (!zoom.wasGesture()) onSelectPoint(id);
   };
-  const shared = { selectedPointId, highlightedMuscleIds, onSelectPoint: select };
+  const shared = { selectedPointId, highlightedMuscleIds, muscleRanks, focusedMuscleId, onSelectPoint: select };
   const { scale, x, y } = zoom.transform;
 
   return (

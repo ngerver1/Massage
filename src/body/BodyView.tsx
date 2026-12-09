@@ -1,10 +1,14 @@
 import type { PointerEvent } from 'react';
-import { ART, MUSCLE_IDS, POINTS, nearestPoint, pointById, type ViewId } from './art';
+import { ART, MUSCLE_IDS, POINTS, muscleBadgeSpots, nearestPoint, pointById, type ViewId } from './art';
 
 export type BodyViewProps = {
   view: ViewId;
   selectedPointId: string | null;
   highlightedMuscleIds: string[];
+  /** Rank numbers to show on highlighted muscles, by muscle id. */
+  muscleRanks?: Record<string, number>;
+  /** The muscle picked from the list: drawn stronger, others fade back. */
+  focusedMuscleId?: string | null;
   onSelectPoint: (id: string) => void;
   /** Tap radius in on-screen pixels; converted to image pixels at the current size. */
   tapRadiusPx?: number;
@@ -12,7 +16,16 @@ export type BodyViewProps = {
 };
 
 /** One view of the body: the illustration, any highlighted muscles, and the pain point markers. */
-export function BodyView({ view, selectedPointId, highlightedMuscleIds, onSelectPoint, tapRadiusPx = 22, label }: BodyViewProps) {
+export function BodyView({
+  view,
+  selectedPointId,
+  highlightedMuscleIds,
+  muscleRanks = {},
+  focusedMuscleId = null,
+  onSelectPoint,
+  tapRadiusPx = 22,
+  label,
+}: BodyViewProps) {
   const art = ART.views[view];
   const selected = selectedPointId ? pointById(selectedPointId) : null;
   const muscles = MUSCLE_IDS.filter((id) => ART.muscles[id].view === view && highlightedMuscleIds.includes(id));
@@ -41,8 +54,28 @@ export function BodyView({ view, selectedPointId, highlightedMuscleIds, onSelect
       <image href={`${import.meta.env.BASE_URL}${art.src}`} width={art.width} height={art.height} />
       <g className="muscles" aria-hidden="true">
         {muscles.map((id) => (
-          <path key={id} id={`muscle-${id}`} className="muscle" d={ART.muscles[id].d} fillRule="evenodd" />
+          <path
+            key={id}
+            id={`muscle-${id}`}
+            className={
+              focusedMuscleId === id ? 'muscle muscle--focused' : focusedMuscleId ? 'muscle muscle--faded' : 'muscle'
+            }
+            d={ART.muscles[id].d}
+            fillRule="evenodd"
+          />
         ))}
+        {muscles
+          .filter((id) => muscleRanks[id])
+          .flatMap((id) =>
+            muscleBadgeSpots(id).map(([x, y], i) => (
+              <g key={`${id}-badge-${i}`} className="badge" transform={`translate(${x} ${y})`}>
+                <circle r={dot * 2.6} />
+                <text dy="0.35em" fontSize={dot * 3.2}>
+                  {muscleRanks[id]}
+                </text>
+              </g>
+            )),
+          )}
       </g>
       <g className="points">
         {POINTS.filter((p) => p.view === view).map((p) =>
