@@ -1,0 +1,438 @@
+[
+  {
+    "id": "quadratus-lumborum",
+    "name": "Quadratus lumborum",
+    "plainName": "Deep muscle between the lowest rib and the pelvis",
+    "findIt": "Find your lowest rib at the back and slide inwards towards the spine until you meet the thick column of back muscle; the spot sits in that corner.",
+    "massage": {
+      "tool": "ball",
+      "cue": "Lean into a wall with a small, firm ball (lacrosse-ball size) tucked into the corner between rib and spine. Press inwards and upwards and try different angles. A tennis ball is usually too big to reach it.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Standing side bend",
+      "cue": "Stand with feet shoulder-width apart, look ahead and bend slowly to one side, sliding your hand down your leg. Don't lean forwards or backwards.",
+      "hold": "20–30 seconds each side"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "lower-back-spine", "strength": "main" },
+      { "pointId": "si-joint", "strength": "main" },
+      { "pointId": "sacrum", "strength": "main" },
+      { "pointId": "mid-buttock", "strength": "main" },
+      { "pointId": "pelvic-rim", "strength": "main" },
+      { "pointId": "outer-hip", "strength": "main" },
+      { "pointId": "lower-abdomen", "strength": "main" },
+      { "pointId": "groin", "strength": "main" }
+    ],
+    "related": [
+      {
+        "muscleId": "lumbar-erector-spinae",
+        "kind": "synergist",
+        "note": "Switches on with the outer erector spinae at the end of a forward bend, and knots in either usually feel like the same spot."
+      },
+      {
+        "muscleId": "iliopsoas",
+        "kind": "synergist",
+        "note": "Works with the psoas to tip the pelvis forwards."
+      }
+    ],
+    "sources": [
+      { "title": "Massage for Low Back Pain (quadratus lumborum), PainScience.com", "url": "https://www.painscience.com/articles/spot-02-quadratus-lumborum.php" },
+      { "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/" },
+      { "title": "How to Stretch Quadratus Lumborum (QL), Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/stretching-quadratus-lumborum-ql" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "gluteus-medius",
+    "name": "Gluteus medius",
+    "plainName": "Fan-shaped muscle on the side of the hip",
+    "findIt": "Start at the bony knob on the side of the hip (greater trochanter) and explore up and back towards the top ridge of the pelvis, roughly where the side seam of your pants runs.",
+    "massage": {
+      "tool": "roller",
+      "cue": "Lie on your side on a foam roller and let your weight settle onto the side of the hip, rolling slowly back and forth. Balls are often too intense here at first; move to one once firmer pressure feels good.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Lying cross-body hip stretch",
+      "cue": "Lie on your back with knees bent and rest one ankle on the other knee. Gently pull the crossed knee towards the opposite shoulder until you feel it in the buttock and hip. Ease off if your knee complains.",
+      "hold": "15–30 seconds, 2–4 times each side"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "pelvic-rim", "strength": "main" },
+      { "pointId": "sacrum", "strength": "main" },
+      { "pointId": "lower-back-spine", "strength": "main" },
+      { "pointId": "upper-buttock", "strength": "main" },
+      { "pointId": "mid-buttock", "strength": "main" },
+      { "pointId": "outer-hip", "strength": "main" },
+      { "pointId": "outer-thigh", "strength": "spillover" },
+      { "pointId": "back-thigh", "strength": "spillover" }
+    ],
+    "related": [
+      {
+        "muscleId": "lumbar-erector-spinae",
+        "kind": "satellite",
+        "note": "The low back muscles beside the spine are usually involved too, and they sit in this muscle's pain zone."
+      }
+    ],
+    "sources": [
+      { "title": "Massage for gluteal and hip pain (gluteus medius and minimus), PainScience.com", "url": "https://www.painscience.com/articles/spot-06-gluteus-medius.php" },
+      { "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/" },
+      { "title": "Gluteus stretch in supine, Physitrack", "url": "https://us.physitrack.com/home-exercise-video/gluteus-stretch-in-supine" },
+      { "title": "Gluteal Strain: Rehab Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4551" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "iliopsoas",
+    "name": "Iliopsoas",
+    "plainName": "Deep hip flexor inside the pelvis and beside the lower spine",
+    "findIt": "Lie on your side: the iliacus part sits just inside the front of the hip bone, below the top of the pelvic crest. The psoas part is hidden behind the abdomen.",
+    "massage": {
+      "tool": "fingers",
+      "cue": "Lying on your side (the belly falls away, which is safer), gently hook your fingertips over the front of the hip bone onto the muscle on its inner surface. Light pressure only: never dig deep into the belly, and stop if it feels nasty.",
+      "duration": "About 30 seconds of light pressure to start"
+    },
+    "stretch": {
+      "name": "Kneeling hip flexor stretch",
+      "cue": "Kneel on one knee with the other foot flat in front (a towel under the knee helps). Keep your back straight and slowly push your hips forwards until you feel it at the front of the hip and upper thigh. Squeezing your buttock increases the stretch.",
+      "hold": "15–30 seconds, 2–4 times each side"
+    },
+    "gentleOnly": true,
+    "refersTo": [
+      { "pointId": "lower-back-spine", "strength": "main" },
+      { "pointId": "mid-back", "strength": "main" },
+      { "pointId": "si-joint", "strength": "main" },
+      { "pointId": "front-thigh", "strength": "main" },
+      { "pointId": "groin", "strength": "main" },
+      { "pointId": "front-hip", "strength": "spillover" }
+    ],
+    "related": [
+      {
+        "muscleId": "quadratus-lumborum",
+        "kind": "synergist",
+        "note": "Works with the quadratus lumborum to tip the pelvis forwards; iliacus knots often come with knots there too."
+      }
+    ],
+    "sources": [
+      { "title": "Trigger Point Therapy: Treating Psoas, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-treating-psoas" },
+      { "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/" },
+      { "title": "How to work with tight hip flexors (Soft Tissue Therapy for the Lower Limb, Jane Johnson), Human Kinetics", "url": "https://us.humankinetics.com/blogs/excerpt/how-to-work-with-tight-hip-flexors" },
+      { "title": "Psoas Pain and Massage, PainScience.com", "url": "https://www.painscience.com/articles/iliopsoas.php" },
+      { "title": "Hip flexor stretch (kneeling), HealthLink BC", "url": "https://www.healthlinkbc.ca/healthwise/hip-flexor-stretch-kneeling" },
+      { "title": "How to Stretch Quadratus Lumborum (QL), Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/stretching-quadratus-lumborum-ql" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "lumbar-erector-spinae",
+    "name": "Lumbar erector spinae",
+    "plainName": "Thick column of muscle beside the lower spine",
+    "findIt": "Follow the column beside the spine down to the last thick, meaty part, beside the dimple of the low back and just above the pelvis.",
+    "massage": {
+      "tool": "ball",
+      "cue": "Trap a lacrosse ball between your low back and a wall, squat a little and lean in, rolling in short strokes up and down and side to side. It often takes firm pressure; back off if it turns sharp.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Double knee-to-chest",
+      "cue": "Lie on your back with knees bent. Bring one knee to your chest, then the other (not both at once). Lower them one at a time.",
+      "hold": "15–30 seconds, 2–4 times"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "lower-back-spine", "strength": "main" },
+      { "pointId": "mid-buttock", "strength": "main" },
+      { "pointId": "back-thigh", "strength": "main" }
+    ],
+    "related": [
+      {
+        "muscleId": "quadratus-lumborum",
+        "kind": "synergist",
+        "note": "Switches on with it at the end of a forward bend, and knots in either usually feel like the same spot."
+      },
+      {
+        "muscleId": "thoracic-erector-spinae",
+        "kind": "synergist",
+        "note": "The same columns of muscle continue up the back; together they straighten the spine from a bend."
+      }
+    ],
+    "sources": [
+      { "title": "Massage for low back pain (erector spinae at L5), PainScience.com", "url": "https://www.painscience.com/articles/spot-13-erector-spinae-lower.php" },
+      { "title": "Massage for Low Back Pain (quadratus lumborum), PainScience.com", "url": "https://www.painscience.com/articles/spot-02-quadratus-lumborum.php" },
+      { "title": "Erector Spinae Trigger Point Therapy, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/62612293-trigger-point-therapy-erector-spinae" },
+      { "title": "Double Knee-to-Chest, HealthLink BC", "url": "https://www.healthlinkbc.ca/healthwise/double-knee-chest" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "scalenes",
+    "name": "Scalenes",
+    "plainName": "Small muscles on the side of the neck",
+    "findIt": "Side of the neck, in the triangle just above the collarbone: behind the long V-shaped throat muscle (sternocleidomastoid) and in front of the trapezius on top of the shoulder.",
+    "massage": {
+      "tool": "fingers",
+      "cue": "Use broad finger pads, not tips, pressing gently down and slightly inwards on the ropy bands in the triangle with small, slow circles. Never use a tool here. If you feel a pulse, move off it.",
+      "duration": "About 30 seconds of light pressure to start"
+    },
+    "stretch": {
+      "name": "Front-of-neck scalene stretch",
+      "cue": "Sit or stand with your hands overlapping on your breastbone. Tilt your head up and away from the sore side until you feel a gentle stretch along the front and side of the neck.",
+      "hold": "30 seconds, 2–3 times"
+    },
+    "gentleOnly": true,
+    "refersTo": [
+      { "pointId": "between-blades", "strength": "main" },
+      { "pointId": "chest", "strength": "main" },
+      { "pointId": "side-neck", "strength": "main" },
+      { "pointId": "front-upper-arm", "strength": "main" },
+      { "pointId": "back-upper-arm", "strength": "main" },
+      { "pointId": "front-forearm", "strength": "main" },
+      { "pointId": "back-forearm", "strength": "main" }
+    ],
+    "related": [],
+    "sources": [
+      { "title": "Massage for thoracic outlet syndrome, throat and chest pain (scalenes), PainScience.com", "url": "https://www.painscience.com/articles/spot-04-scalenes.php" },
+      { "title": "Trigger Point Therapy: Treating the Scalenes, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-treating-the-scalenes" },
+      { "title": "Scalene Stretch, Summit Orthopedics", "url": "https://www.summitortho.com/find-care/services-conditions/back-neck-spine/treatments/spine-exercises-library/scalene-stretch/" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "rhomboids",
+    "name": "Rhomboids",
+    "plainName": "Muscles between the shoulder blade and the spine",
+    "findIt": "Between the inner edge of the shoulder blade and the spine. Reaching forward to spread the shoulder blades makes them easier to feel.",
+    "massage": {
+      "tool": "ball",
+      "cue": "Stand with your back to a wall and a tennis ball between your spine and shoulder blade. Roll it around; when you find a tender spot, lean back into it and hold until it eases.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Upper back (rhomboid) stretch",
+      "cue": "Clasp your hands in front at shoulder height, drop your chin and reach forwards, rounding your upper back as if pulling the shoulder blades apart.",
+      "hold": "15–30 seconds, 2–4 times"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "between-blades", "strength": "main" },
+      { "pointId": "over-blade", "strength": "main" },
+      { "pointId": "back-shoulder", "strength": "main" },
+      { "pointId": "shoulder-blade-top", "strength": "spillover" }
+    ],
+    "related": [
+      {
+        "muscleId": "upper-trapezius",
+        "kind": "satellite",
+        "note": "Active knots here often come with active knots in the upper trapezius, which need treating too."
+      }
+    ],
+    "sources": [
+      { "title": "Trigger Point Therapy: Treating the Rhomboids, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/116652869-triggerpoint-therapy-treating-the-rhomboids" },
+      { "title": "Trigger points in the rhomboids (Soft Tissue and Trigger Point Release, Jane Johnson), Human Kinetics", "url": "https://us.humankinetics.com/blogs/excerpt/trigger-points-in-the-rhomboids" },
+      { "title": "Rhomboid self trigger point with ball, Physitrack", "url": "https://ca.physitrack.com/home-exercise-video/rhomboid-self-trigger-point-with-ball" },
+      { "title": "Healthy Upper Back: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "thoracic-erector-spinae",
+    "name": "Thoracic erector spinae",
+    "plainName": "Thick column of muscle beside the upper-back spine",
+    "findIt": "In and beside the groove next to the spine, from the base of the neck to about two-thirds of the way down the shoulder blades.",
+    "massage": {
+      "tool": "ball",
+      "cue": "Lie on a tennis ball (or lean on one against a wall) beside the spine and move slowly until you find the spot. Relax and wait for the ache to fade by about a fifth before moving on.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Child's pose",
+      "cue": "Kneel, sit back on your heels, then lean forwards with your arms stretched out in front and your head between them, gently reaching as far as you can. A pillow between heels and bottom helps if your knees complain.",
+      "hold": "15–30 seconds, 2–4 times"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "between-blades", "strength": "main" },
+      { "pointId": "mid-back", "strength": "main" }
+    ],
+    "related": [
+      {
+        "muscleId": "lumbar-erector-spinae",
+        "kind": "synergist",
+        "note": "The same columns of muscle continue down the back; together they straighten the spine from a bend."
+      }
+    ],
+    "sources": [
+      { "title": "Massage for upper back pain (erector spinae), PainScience.com", "url": "https://www.painscience.com/articles/spot-11-erector-spinae-upper.php" },
+      { "title": "Tennis Ball Massage for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/tennis-ball.php" },
+      { "title": "Erector Spinae Trigger Point Therapy, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/62612293-trigger-point-therapy-erector-spinae" },
+      { "title": "Healthy Upper Back: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "levator-scapulae",
+    "name": "Levator scapulae",
+    "plainName": "Muscle that lifts the shoulder blade, from neck to shoulder blade",
+    "findIt": "Runs from the top inner corner of the shoulder blade up the side and back of the neck, under the trapezius.",
+    "massage": {
+      "tool": "ball",
+      "cue": "Lean a ball against a wall at the top inner corner of the shoulder blade. Build up gentle, steady pressure until it feels like discomfort rather than pain, and hold until the spot softens.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Levator scapulae stretch",
+      "cue": "Sit or stand tall, tilt your head towards one shoulder, then turn to look down into your armpit, bending slightly forwards. Let the weight of your head do the stretching.",
+      "hold": "15–30 seconds, 2–4 times each side"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "back-neck", "strength": "main" },
+      { "pointId": "top-shoulder", "strength": "main" },
+      { "pointId": "shoulder-blade-top", "strength": "main" },
+      { "pointId": "between-blades", "strength": "spillover" },
+      { "pointId": "back-shoulder", "strength": "spillover" }
+    ],
+    "related": [
+      {
+        "muscleId": "upper-trapezius",
+        "kind": "synergist",
+        "note": "Both lift the shoulder blade."
+      },
+      {
+        "muscleId": "splenius-cervicis",
+        "kind": "synergist",
+        "note": "Helps the splenius cervicis turn and straighten the neck."
+      }
+    ],
+    "sources": [
+      { "title": "Treating the Levator Scapulae, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/treating-the-levator-scapulae" },
+      { "title": "Trigger Point Therapy: Levator Scapulae (Stretch), Niel Asher Education", "url": "https://nielasher.com/en-es/blogs/video-blog/trigger-point-therapy-levator-scapulae-stretch" },
+      { "title": "Self Help Techniques for Common Shoulder Trigger Points: Upper Trapezius, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/self-help-techniques-for-common-shoulder-trigger-points-upper-trapezius" },
+      { "title": "Neck Spasm: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500" },
+      { "title": "Splenius Cervicis Trigger Points, Morningside Acupuncture NYC", "url": "https://gazelle-chartreuse-eaw2.squarespace.com/blog/splenius-cervicis-trigger-points" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "suboccipitals",
+    "name": "Suboccipitals",
+    "plainName": "Small muscles under the back of the skull",
+    "findIt": "Just under the back of the skull where it overhangs the neck, in an arc from ear to ear.",
+    "massage": {
+      "tool": "ball",
+      "cue": "Lie on your back with a tennis ball (or a smaller ball) under the base of the skull and roll slowly along the ridge. Gentle neck circles and heat afterwards can help.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Head nod stretch",
+      "cue": "Keep your lower neck straight and use your hands to gently tip only your head forwards, without moving your shoulders. Add a little turn to favour one side.",
+      "hold": "15–30 seconds, 2–4 times"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "temple", "strength": "main" },
+      { "pointId": "forehead", "strength": "main" },
+      { "pointId": "back-head", "strength": "spillover" },
+      { "pointId": "skull-base", "strength": "spillover" },
+      { "pointId": "back-neck", "strength": "spillover" }
+    ],
+    "related": [],
+    "sources": [
+      { "title": "Massage for headache and neck pain (suboccipitals), PainScience.com", "url": "https://www.painscience.com/articles/spot-01-suboccipitals.php" },
+      { "title": "Neck Spasm: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "upper-trapezius",
+    "name": "Upper trapezius",
+    "plainName": "Muscle along the top of the shoulder",
+    "findIt": "The thick band of muscle along the top of the shoulder, between the neck and the shoulder tip.",
+    "massage": {
+      "tool": "fingers",
+      "cue": "Press the tender spot with your fingertips, increasing slowly until it feels like discomfort rather than pain, and hold until it softens. Repeat a few times, changing the angle of pressure.",
+      "duration": "30 seconds to 5 minutes, twice a day"
+    },
+    "stretch": {
+      "name": "Neck side stretch (upper trapezius)",
+      "cue": "Sit tall holding the chair so one shoulder stays down. Look ahead and tilt your head away towards the other shoulder. For more stretch, gently pull your head over with your hand.",
+      "hold": "15–30 seconds, 2–4 times each side"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "side-neck", "strength": "main" },
+      { "pointId": "back-neck", "strength": "main" },
+      { "pointId": "temple", "strength": "main" },
+      { "pointId": "back-head", "strength": "spillover" },
+      { "pointId": "between-blades", "strength": "spillover" },
+      { "pointId": "mid-back", "strength": "spillover" }
+    ],
+    "related": [
+      {
+        "muscleId": "levator-scapulae",
+        "kind": "synergist",
+        "note": "Both lift the shoulder blade."
+      },
+      {
+        "muscleId": "rhomboids",
+        "kind": "satellite",
+        "note": "Active knots in the rhomboids often come with active knots here."
+      }
+    ],
+    "sources": [
+      { "title": "How to Treat a Trigger Point: Trapezius, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/how-to-treat-a-trigger-point-trapezius" },
+      { "title": "Self Help Techniques for Common Shoulder Trigger Points: Upper Trapezius, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/self-help-techniques-for-common-shoulder-trigger-points-upper-trapezius" },
+      { "title": "Referred pain from trapezius muscle trigger points shares similar characteristics with chronic tension type headache (Eur J Pain, 2007)", "url": "https://europepmc.org/article/MED/16919982" },
+      { "title": "Massage for thoracic outlet syndrome, throat and chest pain (scalenes), PainScience.com", "url": "https://www.painscience.com/articles/spot-04-scalenes.php" },
+      { "title": "Trigger points in the rhomboids (Soft Tissue and Trigger Point Release, Jane Johnson), Human Kinetics", "url": "https://us.humankinetics.com/blogs/excerpt/trigger-points-in-the-rhomboids" },
+      { "title": "Neck Spasm: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500" },
+      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+    ]
+  },
+  {
+    "id": "splenius-cervicis",
+    "name": "Splenius cervicis",
+    "plainName": "Strap-like muscle at the back of the neck",
+    "findIt": "Back of the neck beside the spine, under the trapezius: one spot about halfway up the neck and one lower, beside the bony bump at the base of the neck. It lies deep, so it isn't always easy to feel.",
+    "massage": {
+      "tool": "fingers",
+      "cue": "Press the spot with a thumb until you feel mild discomfort, hold, then release slowly and follow with a gentle neck stretch.",
+      "duration": "30–60 seconds per spot"
+    },
+    "stretch": {
+      "name": "Diagonal neck stretch",
+      "cue": "Turn your head slightly away from the sore side, then tip it diagonally to bring your chin towards your chest. Let the weight of your head do the work.",
+      "hold": "15–30 seconds, 2–4 times"
+    },
+    "gentleOnly": false,
+    "refersTo": [
+      { "pointId": "back-head", "strength": "main" },
+      { "pointId": "back-neck", "strength": "main" },
+      { "pointId": "top-shoulder", "strength": "main" },
+      { "pointId": "shoulder-blade-top", "strength": "main" },
+      { "pointId": "temple", "strength": "spillover" }
+    ],
+    "related": [
+      {
+        "muscleId": "levator-scapulae",
+        "kind": "synergist",
+        "note": "Helps turn the head to the same side and straighten the neck."
+      },
+      {
+        "muscleId": "upper-trapezius",
+        "kind": "synergist",
+        "note": "Helps straighten the neck."
+      }
+    ],
+    "sources": [
+      { "title": "Trigger Point Therapy: Splenius Capitis/Splenius Cervicis, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-splenius-capitis-splenius-cervicis" },
+      { "title": "Trigger Point Release for Splenius Cervicis, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-release-for-splenius-cervicis-and-capitis" },
+      { "title": "Stretching for Pain Relief and Rehabilitation: Splenius Cervicis, Niel Asher Education", "url": "https://www.nielasher.com/blogs/video-blog/stretching-for-pain-relief-and-rehabilitation-splenius-cervicis" },
+      { "title": "Splenius Cervicis Trigger Points, Morningside Acupuncture NYC", "url": "https://gazelle-chartreuse-eaw2.squarespace.com/blog/splenius-cervicis-trigger-points" },
+      { "title": "Neck: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1500" }
+    ]
+  }
+]

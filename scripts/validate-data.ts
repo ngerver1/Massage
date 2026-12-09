@@ -1,0 +1,24 @@
+// Fails the build when src/data/muscles.json has a missing source or a bad reference.
+// Run with tsx before `vite build` (see package.json).
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { validateMuscles } from '../src/data/validate';
+
+const read = (rel: string) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8'));
+
+const file = process.argv[2] ?? '../src/data/muscles.json';
+const muscles = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : read(file);
+const art = read('../src/body/art.json') as { muscles: Record<string, unknown> };
+const points = read('../src/body/points.json') as { id: string }[];
+
+const errors = validateMuscles(muscles, {
+  artMuscleIds: Object.keys(art.muscles),
+  pointIds: points.map((p) => p.id),
+});
+
+if (errors.length) {
+  console.error(`muscles.json is invalid (${errors.length} problem${errors.length === 1 ? '' : 's'}):`);
+  for (const e of errors) console.error(`  - ${e}`);
+  process.exit(1);
+}
+console.log(`muscles.json OK: ${(muscles as unknown[]).length} muscles.`);
