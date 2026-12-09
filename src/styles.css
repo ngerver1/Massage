@@ -1,0 +1,182 @@
+:root {
+  --bg: #f6f4f0;
+  --surface: #ffffff;
+  --ink: #1f1d1a;
+  --muted: #6b645b;
+
+  --body-fill: #e6e0d7;
+  --body-outline: #a99f92;
+
+  --zone-fill: rgba(140, 129, 116, 0.08);
+  --zone-stroke: #8c8174;
+
+  /* Pain area: red tint with a dashed outline. Targets (milestone 3) use the accent with a solid outline,
+     so the two differ in outline style as well as colour. */
+  --pain: #c62828;
+  --pain-fill: rgba(198, 40, 40, 0.3);
+  --accent: #1d5fd1;
+
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  line-height: 1.4;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top) 10px env(safe-area-inset-bottom);
+}
+
+.app__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 4px 2px;
+}
+
+.app__header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.app__hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* Two bodies side by side, about 60% of the screen height. */
+.bodies {
+  display: flex;
+  gap: 6px;
+  height: 60vh;
+  height: 60dvh;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+}
+
+.body figcaption {
+  padding: 2px 0 2px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.body-svg {
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.silhouette__outline {
+  fill: var(--body-outline);
+  stroke: var(--body-outline);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.silhouette__fill {
+  fill: var(--body-fill);
+}
+
+.inset__frame {
+  fill: var(--surface);
+  stroke: var(--body-outline);
+  stroke-dasharray: 3 3;
+}
+
+.inset__label {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.zone {
+  cursor: pointer;
+  outline: none;
+}
+
+.zone__hit {
+  fill: transparent;
+  stroke: none;
+}
+
+.zone__shape {
+  fill: var(--zone-fill);
+  stroke: var(--zone-stroke);
+  stroke-width: 1;
+  stroke-dasharray: 3 2;
+}
+
+.zone--active .zone__shape {
+  fill: var(--pain-fill);
+  stroke: var(--pain);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 2;
+}
+
+.zone:focus-visible .zone__shape {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-dasharray: none;
+}
+
+.sheet {
+  flex: 1 1 auto;
+  margin-top: 8px;
+  padding: 14px 16px 16px;
+  background: var(--surface);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.sheet__title {
+  margin: 0 0 2px;
+  font-size: 1.1rem;
+}
+
+.sheet__meta,
+.sheet__note {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.sheet__meta code {
+  color: var(--ink);
+  font-size: 0.85rem;
+}
+
+.sheet__footer {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
