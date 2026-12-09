@@ -54,6 +54,13 @@ export function MuscleCard({ muscle, rank, onClose, onOpenMuscle }: Props) {
         </p>
       ) : null}
 
+      {muscle.pressTest ? (
+        <section className="card__section card__test">
+          <h4>Press test</h4>
+          <p>{muscle.pressTest}</p>
+        </section>
+      ) : null}
+
       <section className="card__section">
         <h4>Find it</h4>
         <p>{muscle.findIt}</p>
@@ -61,20 +68,17 @@ export function MuscleCard({ muscle, rank, onClose, onOpenMuscle }: Props) {
 
       {muscle.gentleOnly ? [stretch, massage] : [massage, stretch]}
 
-      {muscle.related.length ? (
+      {muscle.worksWith.length ? (
         <section className="card__section">
-          <h4>Also check</h4>
-          <p className="card__meta">Shown with a dashed outline on the body.</p>
+          <h4>Works with (worth checking)</h4>
+          <p className="card__meta">Neighbours that share the load; shown with a dashed outline on the body.</p>
           <ul className="card__related">
-            {muscle.related.map((r) => (
-              <li key={r.muscleId}>
-                <button type="button" className="link" onClick={() => onOpenMuscle(r.muscleId)}>
-                  {muscleById(r.muscleId)?.name ?? r.muscleId}
+            {muscle.worksWith.map((w) => (
+              <li key={w.muscleId}>
+                <button type="button" className="link" onClick={() => onOpenMuscle(w.muscleId)}>
+                  {muscleById(w.muscleId)?.name ?? w.muscleId}
                 </button>{' '}
-                <span className="card__meta">
-                  ({r.kind === 'synergist' ? 'shares the work' : 'often knots up with it'})
-                </span>{' '}
-                {r.note}
+                {w.note}
               </li>
             ))}
           </ul>

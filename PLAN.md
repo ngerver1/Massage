@@ -37,7 +37,7 @@ Done when: the build fails on a bad reference or missing source and passes on th
 
 ## Milestone 3: Highlights and cards
 
-Status: built; PR open.
+Status: done (PR #6, merged 9 Dec 2026).
 
 - `src/data/ranking.ts`: a tapped point ranks every muscle whose `refersTo` includes it, main before spillover, then muscles.json order (which follows the SPEC table); up to four. Replaces the interim `areas.ts` (deleted).
 - `src/components/MuscleCard.tsx`: plain name, find it, massage (tool, duration), stretch (hold), gentle-only warning with the stretch shown first, "Also check" related muscles (dashed outline on the body, tappable), sources, and "Suggestions to try, not a diagnosis."
@@ -48,14 +48,15 @@ Status: built; PR open.
 
 ## Milestone 4: Regions replace points (cloud)
 
-Status: next. Runs in the cloud: it needs the art pipeline here, and the source pages already cited in `muscles.json`. Read SPEC D18–D24 first.
+Status: built; PR open.
 
-1. **Regions (D18, D24).** Replace `scripts/art/pain_points.py` with a region builder: about 40–50 named, bilateral, non-overlapping shaded areas anchored to bone landmarks, including "Outer knee" (lateral femoral condyle / fibular head area). Output `src/body/regions.json` (`id`, `label`, `group`, `view`, `shape` as SVG path data). Check them on the art at 2× before using them.
-2. **App.** Tapping anywhere inside a region selects it (tint red, both sides); the list groups regions by body area. Remove `points.json` and the point markers.
-3. **Remap the 11 muscles.** Change `refersTo.pointId` to `regionId`, mapping each muscle's published pattern onto regions; check every mapping against the muscle's own cited sources. If a cited page doesn't support a mapping, drop it and note it in the PR.
-4. **New links (D20).** Add `pullsOn` and `worksWith` to the schema and validator. Replace `related` with `worksWith`. Fill them only where a cited source supports them; anything needing new sources waits for milestone 5 or 6. Label "works with" as "worth checking" in the UI.
-5. **Ranking (D21).** Implement the physio order (history first is wired in milestone 5): main referrers and "pulls on" → spillover → "works with" neighbours of those suspects, moved up when several suspects share them. Usually 2–5.
-6. **Tests.** Regions don't overlap and stay inside the body; every region id referenced exists; ranking order; hash round-trip with region ids.
+- **Regions (D18, D24):** `scripts/art/pain_points.py` now writes 55 landmark-anchored seeds (`scripts/art/seeds.json`, including the new "Outer knee" on the lateral femoral condyle). `scripts/art/regions.py` grows them into non-overlapping, bilateral regions: each body pixel is labelled with its nearest bone group from the BodyParts3D skeleton (head and neck, trunk, upper arm, forearm and hand, thigh, knee zone, lower leg and foot) and joins the nearest seed in its group. Output: `src/body/regions.json` (23 front, 29 back, 3 sole).
+- **App:** tapping anywhere inside a region selects it (red tint, both sides); the list is grouped by body area; point markers and `points.json` are gone. URL hash uses `#/region/<id>/muscle/<id>`.
+- **Data (D20):** `refersTo.pointId` became `regionId`. Each region grows from the seed with the same id, so every referral keeps its sourced location; no mapping changed. `related` became `worksWith` (notes kept, all from the milestone 2 sources). `pullsOn` is empty for all 11 muscles: none of the milestone 2 sources were read for tension links, and this environment can't open them, so they wait for milestone 5/6. `pressTest` is in the schema as optional until milestone 5.
+- **Ranking (D21):** `rankSuspects`: main referrers and "pulls on" → "works with" neighbours shared by several suspects → spillover → other neighbours; up to five. History goes first once milestone 5 adds it.
+- **UI:** each suspect says why it's listed ("Refers pain here", "Sometimes refers pain here", "Works with X · worth checking"); neighbours have a dashed border and dashed outline on the body; the card shows "Works with (worth checking)".
+
+Known gaps: the outer knee has no suspects yet (TFL and the quads arrive in milestone 6); region edges are straight-line splits between seeds, so some look angular.
 
 ## Milestone 5: Press test and history (local)
 

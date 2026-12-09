@@ -1,5 +1,5 @@
 import artJson from './art.json';
-import pointsJson from './points.json';
+import regionsJson from './regions.json';
 
 export type ViewId = 'front' | 'back' | 'sole';
 
@@ -7,13 +7,14 @@ export type ViewArt = { width: number; height: number; src: string };
 
 export type MuscleShape = { view: ViewId; d: string; source: 'BodyParts3D' | 'drawn' };
 
-export type PainPoint = {
+export type Region = {
   id: string;
   label: string;
+  /** Body area, for grouping the list. */
   group: string;
   view: ViewId;
-  /** Positions in the view's image pixels; two for points on both sides of the body. */
-  spots: [number, number][];
+  /** SVG path data in the view's image pixels; covers both sides of the body. */
+  shape: string;
 };
 
 export const ART = artJson as unknown as {
@@ -22,14 +23,12 @@ export const ART = artJson as unknown as {
   muscles: Record<string, MuscleShape>;
 };
 
-export const POINTS = pointsJson as unknown as PainPoint[];
+export const REGIONS = regionsJson as unknown as Region[];
 
 export const MUSCLE_IDS = Object.keys(ART.muscles);
 
-export function pointById(id: string): PainPoint {
-  const point = POINTS.find((p) => p.id === id);
-  if (!point) throw new Error(`Unknown point: ${id}`);
-  return point;
+export function regionById(id: string): Region | undefined {
+  return REGIONS.find((r) => r.id === id);
 }
 
 /** Readable name from a muscle id until muscles.json arrives in milestone 2. */
@@ -38,32 +37,15 @@ export function muscleTitle(id: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/** Point groups in body order, each with its points. */
-export function groupedPoints(): { group: string; points: PainPoint[] }[] {
-  const groups: { group: string; points: PainPoint[] }[] = [];
-  for (const point of POINTS) {
-    let g = groups.find((x) => x.group === point.group);
-    if (!g) groups.push((g = { group: point.group, points: [] }));
-    g.points.push(point);
+/** Region groups in body order, each with its regions. */
+export function groupedRegions(): { group: string; regions: Region[] }[] {
+  const groups: { group: string; regions: Region[] }[] = [];
+  for (const region of REGIONS) {
+    let g = groups.find((x) => x.group === region.group);
+    if (!g) groups.push((g = { group: region.group, regions: [] }));
+    g.regions.push(region);
   }
   return groups;
-}
-
-/** The nearest point on a view to an image position, if within maxDistance image pixels. */
-export function nearestPoint(view: ViewId, x: number, y: number, maxDistance: number): PainPoint | null {
-  let best: PainPoint | null = null;
-  let bestD = maxDistance;
-  for (const point of POINTS) {
-    if (point.view !== view) continue;
-    for (const [sx, sy] of point.spots) {
-      const d = Math.hypot(sx - x, sy - y);
-      if (d < bestD) {
-        bestD = d;
-        best = point;
-      }
-    }
-  }
-  return best;
 }
 
 const badgeCache = new Map<string, [number, number][]>();

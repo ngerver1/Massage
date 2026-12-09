@@ -1,50 +1,72 @@
 import { describe, expect, it } from 'vitest';
-import { POINTS } from '../body/art';
+import { REGIONS } from '../body/art';
 import { formatHash, parseHash } from '../hashState';
 import { MUSCLES } from './muscles';
-import { MAX_TARGETS, coveredPointIds, rankMusclesForPoint } from './ranking';
+import { MAX_SUSPECTS, coveredRegionIds, rankSuspects } from './ranking';
 
-describe('rankMusclesForPoint', () => {
-  it('ranks main referrers before spillover, numbered 1..n, at most four', () => {
-    for (const p of POINTS) {
-      const ranked = rankMusclesForPoint(p.id);
-      expect(ranked.length).toBeLessThanOrEqual(MAX_TARGETS);
-      expect(ranked.map((r) => r.rank)).toEqual(ranked.map((_, i) => i + 1));
-      const firstSpill = ranked.findIndex((r) => r.strength === 'spillover');
-      if (firstSpill >= 0) expect(ranked.slice(firstSpill).every((r) => r.strength === 'spillover')).toBe(true);
+
+describe('rankSuspects (SPEC D21)', () => {
+  it('numbers suspects 1..n, at most five, each muscle once', () => {
+    for (const r of REGIONS) {
+      const list = rankSuspects(r.id);
+      expect(list.length).toBeLessThanOrEqual(MAX_SUSPECTS);
+      expect(list.map((s) => s.rank)).toEqual(list.map((_, i) => i + 1));
+      expect(new Set(list.map((s) => s.muscle.id)).size).toBe(list.length);
     }
   });
 
-  it('only returns muscles that list the point in refersTo', () => {
-    for (const p of POINTS) {
-      for (const r of rankMusclesForPoint(p.id)) {
-        expect(r.muscle.refersTo.some((x) => x.pointId === p.id), `${p.id} ${r.muscle.id}`).toBe(true);
+  it('puts direct suspects (refers, pulls) first, and only shared neighbours before spillover', () => {
+    for (const r of REGIONS) {
+      const list = rankSuspects(r.id);
+      let seenLater = false;
+      for (const s of list) {
+        if (s.reason === 'refers' || s.reason === 'pulls') expect(seenLater, `${r.id}: ${s.muscle.id}`).toBe(false);
+        else seenLater = true;
+      }
+      const lastSpill = list.map((s) => s.reason).lastIndexOf('spillover');
+      list.forEach((s, i) => {
+        if (s.reason === 'worksWith' && i < lastSpill) expect(s.worksWithIds!.length, `${r.id}: ${s.muscle.id}`).toBeGreaterThan(1);
+      });
+    }
+  });
+
+  it('justifies every suspect from the data', () => {
+    for (const r of REGIONS) {
+      const list = rankSuspects(r.id);
+      for (const s of list) {
+        if (s.reason === 'worksWith') {
+          for (const by of s.worksWithIds!) {
+            const suspect = MUSCLES.find((m) => m.id === by)!;
+            expect(suspect.worksWith.some((w) => w.muscleId === s.muscle.id)).toBe(true);
+          }
+        } else {
+          expect(
+            s.muscle.refersTo.some((x) => x.regionId === r.id) || s.muscle.pullsOn.some((x) => x.regionId === r.id),
+          ).toBe(true);
+        }
       }
     }
   });
 
-  it('puts scalenes among the muscles for pain between the shoulder blades', () => {
-    expect(rankMusclesForPoint('between-blades').map((r) => r.muscle.id)).toContain('scalenes');
+  it('puts scalenes first for pain between the shoulder blades', () => {
+    expect(rankSuspects('between-blades')[0].muscle.id).toBe('scalenes');
   });
 
-  it('covers every point some muscle refers to, and nothing else', () => {
-    const covered = coveredPointIds();
-    const expected = new Set(MUSCLES.flatMap((m) => m.refersTo.map((r) => r.pointId)));
-    expect([...covered].sort()).toEqual([...expected].sort());
-    for (const id of covered) expect(rankMusclesForPoint(id).length).toBeGreaterThan(0);
+  it('gives every covered region at least one suspect', () => {
+    for (const id of coveredRegionIds()) expect(rankSuspects(id).length, id).toBeGreaterThan(0);
   });
 });
 
 describe('URL hash', () => {
-  it('round-trips a point and a muscle', () => {
-    const sel = { pointId: 'lower-back-spine', muscleId: 'quadratus-lumborum' };
-    expect(formatHash(sel)).toBe('#/point/lower-back-spine/muscle/quadratus-lumborum');
+  it('round-trips a region and a muscle', () => {
+    const sel = { regionId: 'lower-back-spine', muscleId: 'quadratus-lumborum' };
+    expect(formatHash(sel)).toBe('#/region/lower-back-spine/muscle/quadratus-lumborum');
     expect(parseHash(formatHash(sel))).toEqual(sel);
   });
 
   it('handles empty and partial hashes', () => {
-    expect(parseHash('')).toEqual({ pointId: null, muscleId: null });
-    expect(parseHash('#/muscle/scalenes')).toEqual({ pointId: null, muscleId: 'scalenes' });
-    expect(formatHash({ pointId: null, muscleId: null })).toBe('');
+    expect(parseHash('')).toEqual({ regionId: null, muscleId: null });
+    expect(parseHash('#/muscle/scalenes')).toEqual({ regionId: null, muscleId: 'scalenes' });
+    expect(formatHash({ regionId: null, muscleId: null })).toBe('');
   });
 });

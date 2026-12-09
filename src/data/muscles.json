@@ -16,32 +16,67 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "lower-back-spine", "strength": "main" },
-      { "pointId": "si-joint", "strength": "main" },
-      { "pointId": "sacrum", "strength": "main" },
-      { "pointId": "mid-buttock", "strength": "main" },
-      { "pointId": "pelvic-rim", "strength": "main" },
-      { "pointId": "outer-hip", "strength": "main" },
-      { "pointId": "lower-abdomen", "strength": "main" },
-      { "pointId": "groin", "strength": "main" }
+      {
+        "regionId": "lower-back-spine",
+        "strength": "main"
+      },
+      {
+        "regionId": "si-joint",
+        "strength": "main"
+      },
+      {
+        "regionId": "sacrum",
+        "strength": "main"
+      },
+      {
+        "regionId": "mid-buttock",
+        "strength": "main"
+      },
+      {
+        "regionId": "pelvic-rim",
+        "strength": "main"
+      },
+      {
+        "regionId": "outer-hip",
+        "strength": "main"
+      },
+      {
+        "regionId": "lower-abdomen",
+        "strength": "main"
+      },
+      {
+        "regionId": "groin",
+        "strength": "main"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "lumbar-erector-spinae",
-        "kind": "synergist",
         "note": "Switches on with the outer erector spinae at the end of a forward bend, and knots in either usually feel like the same spot."
       },
       {
         "muscleId": "iliopsoas",
-        "kind": "synergist",
         "note": "Works with the psoas to tip the pelvis forwards."
       }
     ],
     "sources": [
-      { "title": "Massage for Low Back Pain (quadratus lumborum), PainScience.com", "url": "https://www.painscience.com/articles/spot-02-quadratus-lumborum.php" },
-      { "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/" },
-      { "title": "How to Stretch Quadratus Lumborum (QL), Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/stretching-quadratus-lumborum-ql" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Massage for Low Back Pain (quadratus lumborum), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-02-quadratus-lumborum.php"
+      },
+      {
+        "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/"
+      },
+      {
+        "title": "How to Stretch Quadratus Lumborum (QL), Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/stretching-quadratus-lumborum-ql"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -61,28 +96,67 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "pelvic-rim", "strength": "main" },
-      { "pointId": "sacrum", "strength": "main" },
-      { "pointId": "lower-back-spine", "strength": "main" },
-      { "pointId": "upper-buttock", "strength": "main" },
-      { "pointId": "mid-buttock", "strength": "main" },
-      { "pointId": "outer-hip", "strength": "main" },
-      { "pointId": "outer-thigh", "strength": "spillover" },
-      { "pointId": "back-thigh", "strength": "spillover" }
+      {
+        "regionId": "pelvic-rim",
+        "strength": "main"
+      },
+      {
+        "regionId": "sacrum",
+        "strength": "main"
+      },
+      {
+        "regionId": "lower-back-spine",
+        "strength": "main"
+      },
+      {
+        "regionId": "upper-buttock",
+        "strength": "main"
+      },
+      {
+        "regionId": "mid-buttock",
+        "strength": "main"
+      },
+      {
+        "regionId": "outer-hip",
+        "strength": "main"
+      },
+      {
+        "regionId": "outer-thigh",
+        "strength": "spillover"
+      },
+      {
+        "regionId": "back-thigh",
+        "strength": "spillover"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "lumbar-erector-spinae",
-        "kind": "satellite",
         "note": "The low back muscles beside the spine are usually involved too, and they sit in this muscle's pain zone."
       }
     ],
     "sources": [
-      { "title": "Massage for gluteal and hip pain (gluteus medius and minimus), PainScience.com", "url": "https://www.painscience.com/articles/spot-06-gluteus-medius.php" },
-      { "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/" },
-      { "title": "Gluteus stretch in supine, Physitrack", "url": "https://us.physitrack.com/home-exercise-video/gluteus-stretch-in-supine" },
-      { "title": "Gluteal Strain: Rehab Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4551" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Massage for gluteal and hip pain (gluteus medius and minimus), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-06-gluteus-medius.php"
+      },
+      {
+        "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/"
+      },
+      {
+        "title": "Gluteus stretch in supine, Physitrack",
+        "url": "https://us.physitrack.com/home-exercise-video/gluteus-stretch-in-supine"
+      },
+      {
+        "title": "Gluteal Strain: Rehab Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4551"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -102,28 +176,67 @@
     },
     "gentleOnly": true,
     "refersTo": [
-      { "pointId": "lower-back-spine", "strength": "main" },
-      { "pointId": "mid-back", "strength": "main" },
-      { "pointId": "si-joint", "strength": "main" },
-      { "pointId": "front-thigh", "strength": "main" },
-      { "pointId": "groin", "strength": "main" },
-      { "pointId": "front-hip", "strength": "spillover" }
+      {
+        "regionId": "lower-back-spine",
+        "strength": "main"
+      },
+      {
+        "regionId": "mid-back",
+        "strength": "main"
+      },
+      {
+        "regionId": "si-joint",
+        "strength": "main"
+      },
+      {
+        "regionId": "front-thigh",
+        "strength": "main"
+      },
+      {
+        "regionId": "groin",
+        "strength": "main"
+      },
+      {
+        "regionId": "front-hip",
+        "strength": "spillover"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "quadratus-lumborum",
-        "kind": "synergist",
         "note": "Works with the quadratus lumborum to tip the pelvis forwards; iliacus knots often come with knots there too."
       }
     ],
     "sources": [
-      { "title": "Trigger Point Therapy: Treating Psoas, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-treating-psoas" },
-      { "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/" },
-      { "title": "How to work with tight hip flexors (Soft Tissue Therapy for the Lower Limb, Jane Johnson), Human Kinetics", "url": "https://us.humankinetics.com/blogs/excerpt/how-to-work-with-tight-hip-flexors" },
-      { "title": "Psoas Pain and Massage, PainScience.com", "url": "https://www.painscience.com/articles/iliopsoas.php" },
-      { "title": "Hip flexor stretch (kneeling), HealthLink BC", "url": "https://www.healthlinkbc.ca/healthwise/hip-flexor-stretch-kneeling" },
-      { "title": "How to Stretch Quadratus Lumborum (QL), Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/stretching-quadratus-lumborum-ql" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Trigger Point Therapy: Treating Psoas, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-treating-psoas"
+      },
+      {
+        "title": "Referred Pain Patterns: Trunk and Thigh Muscles, Table 2 (J Obstet Gynecol Neonatal Nurs, 2012)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3492521/table/T2/"
+      },
+      {
+        "title": "How to work with tight hip flexors (Soft Tissue Therapy for the Lower Limb, Jane Johnson), Human Kinetics",
+        "url": "https://us.humankinetics.com/blogs/excerpt/how-to-work-with-tight-hip-flexors"
+      },
+      {
+        "title": "Psoas Pain and Massage, PainScience.com",
+        "url": "https://www.painscience.com/articles/iliopsoas.php"
+      },
+      {
+        "title": "Hip flexor stretch (kneeling), HealthLink BC",
+        "url": "https://www.healthlinkbc.ca/healthwise/hip-flexor-stretch-kneeling"
+      },
+      {
+        "title": "How to Stretch Quadratus Lumborum (QL), Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/stretching-quadratus-lumborum-ql"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -143,28 +256,51 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "lower-back-spine", "strength": "main" },
-      { "pointId": "mid-buttock", "strength": "main" },
-      { "pointId": "back-thigh", "strength": "main" }
+      {
+        "regionId": "lower-back-spine",
+        "strength": "main"
+      },
+      {
+        "regionId": "mid-buttock",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-thigh",
+        "strength": "main"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "quadratus-lumborum",
-        "kind": "synergist",
         "note": "Switches on with it at the end of a forward bend, and knots in either usually feel like the same spot."
       },
       {
         "muscleId": "thoracic-erector-spinae",
-        "kind": "synergist",
         "note": "The same columns of muscle continue up the back; together they straighten the spine from a bend."
       }
     ],
     "sources": [
-      { "title": "Massage for low back pain (erector spinae at L5), PainScience.com", "url": "https://www.painscience.com/articles/spot-13-erector-spinae-lower.php" },
-      { "title": "Massage for Low Back Pain (quadratus lumborum), PainScience.com", "url": "https://www.painscience.com/articles/spot-02-quadratus-lumborum.php" },
-      { "title": "Erector Spinae Trigger Point Therapy, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/62612293-trigger-point-therapy-erector-spinae" },
-      { "title": "Double Knee-to-Chest, HealthLink BC", "url": "https://www.healthlinkbc.ca/healthwise/double-knee-chest" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Massage for low back pain (erector spinae at L5), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-13-erector-spinae-lower.php"
+      },
+      {
+        "title": "Massage for Low Back Pain (quadratus lumborum), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-02-quadratus-lumborum.php"
+      },
+      {
+        "title": "Erector Spinae Trigger Point Therapy, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/62612293-trigger-point-therapy-erector-spinae"
+      },
+      {
+        "title": "Double Knee-to-Chest, HealthLink BC",
+        "url": "https://www.healthlinkbc.ca/healthwise/double-knee-chest"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -184,20 +320,54 @@
     },
     "gentleOnly": true,
     "refersTo": [
-      { "pointId": "between-blades", "strength": "main" },
-      { "pointId": "chest", "strength": "main" },
-      { "pointId": "side-neck", "strength": "main" },
-      { "pointId": "front-upper-arm", "strength": "main" },
-      { "pointId": "back-upper-arm", "strength": "main" },
-      { "pointId": "front-forearm", "strength": "main" },
-      { "pointId": "back-forearm", "strength": "main" }
+      {
+        "regionId": "between-blades",
+        "strength": "main"
+      },
+      {
+        "regionId": "chest",
+        "strength": "main"
+      },
+      {
+        "regionId": "side-neck",
+        "strength": "main"
+      },
+      {
+        "regionId": "front-upper-arm",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-upper-arm",
+        "strength": "main"
+      },
+      {
+        "regionId": "front-forearm",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-forearm",
+        "strength": "main"
+      }
     ],
-    "related": [],
+    "pullsOn": [],
+    "worksWith": [],
     "sources": [
-      { "title": "Massage for thoracic outlet syndrome, throat and chest pain (scalenes), PainScience.com", "url": "https://www.painscience.com/articles/spot-04-scalenes.php" },
-      { "title": "Trigger Point Therapy: Treating the Scalenes, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-treating-the-scalenes" },
-      { "title": "Scalene Stretch, Summit Orthopedics", "url": "https://www.summitortho.com/find-care/services-conditions/back-neck-spine/treatments/spine-exercises-library/scalene-stretch/" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Massage for thoracic outlet syndrome, throat and chest pain (scalenes), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-04-scalenes.php"
+      },
+      {
+        "title": "Trigger Point Therapy: Treating the Scalenes, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-treating-the-scalenes"
+      },
+      {
+        "title": "Scalene Stretch, Summit Orthopedics",
+        "url": "https://www.summitortho.com/find-care/services-conditions/back-neck-spine/treatments/spine-exercises-library/scalene-stretch/"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -217,24 +387,51 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "between-blades", "strength": "main" },
-      { "pointId": "over-blade", "strength": "main" },
-      { "pointId": "back-shoulder", "strength": "main" },
-      { "pointId": "shoulder-blade-top", "strength": "spillover" }
+      {
+        "regionId": "between-blades",
+        "strength": "main"
+      },
+      {
+        "regionId": "over-blade",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-shoulder",
+        "strength": "main"
+      },
+      {
+        "regionId": "shoulder-blade-top",
+        "strength": "spillover"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "upper-trapezius",
-        "kind": "satellite",
         "note": "Active knots here often come with active knots in the upper trapezius, which need treating too."
       }
     ],
     "sources": [
-      { "title": "Trigger Point Therapy: Treating the Rhomboids, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/116652869-triggerpoint-therapy-treating-the-rhomboids" },
-      { "title": "Trigger points in the rhomboids (Soft Tissue and Trigger Point Release, Jane Johnson), Human Kinetics", "url": "https://us.humankinetics.com/blogs/excerpt/trigger-points-in-the-rhomboids" },
-      { "title": "Rhomboid self trigger point with ball, Physitrack", "url": "https://ca.physitrack.com/home-exercise-video/rhomboid-self-trigger-point-with-ball" },
-      { "title": "Healthy Upper Back: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Trigger Point Therapy: Treating the Rhomboids, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/116652869-triggerpoint-therapy-treating-the-rhomboids"
+      },
+      {
+        "title": "Trigger points in the rhomboids (Soft Tissue and Trigger Point Release, Jane Johnson), Human Kinetics",
+        "url": "https://us.humankinetics.com/blogs/excerpt/trigger-points-in-the-rhomboids"
+      },
+      {
+        "title": "Rhomboid self trigger point with ball, Physitrack",
+        "url": "https://ca.physitrack.com/home-exercise-video/rhomboid-self-trigger-point-with-ball"
+      },
+      {
+        "title": "Healthy Upper Back: Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -254,22 +451,43 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "between-blades", "strength": "main" },
-      { "pointId": "mid-back", "strength": "main" }
+      {
+        "regionId": "between-blades",
+        "strength": "main"
+      },
+      {
+        "regionId": "mid-back",
+        "strength": "main"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "lumbar-erector-spinae",
-        "kind": "synergist",
         "note": "The same columns of muscle continue down the back; together they straighten the spine from a bend."
       }
     ],
     "sources": [
-      { "title": "Massage for upper back pain (erector spinae), PainScience.com", "url": "https://www.painscience.com/articles/spot-11-erector-spinae-upper.php" },
-      { "title": "Tennis Ball Massage for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/tennis-ball.php" },
-      { "title": "Erector Spinae Trigger Point Therapy, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/62612293-trigger-point-therapy-erector-spinae" },
-      { "title": "Healthy Upper Back: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Massage for upper back pain (erector spinae), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-11-erector-spinae-upper.php"
+      },
+      {
+        "title": "Tennis Ball Massage for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/tennis-ball.php"
+      },
+      {
+        "title": "Erector Spinae Trigger Point Therapy, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/62612293-trigger-point-therapy-erector-spinae"
+      },
+      {
+        "title": "Healthy Upper Back: Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4447"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -289,31 +507,63 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "back-neck", "strength": "main" },
-      { "pointId": "top-shoulder", "strength": "main" },
-      { "pointId": "shoulder-blade-top", "strength": "main" },
-      { "pointId": "between-blades", "strength": "spillover" },
-      { "pointId": "back-shoulder", "strength": "spillover" }
+      {
+        "regionId": "back-neck",
+        "strength": "main"
+      },
+      {
+        "regionId": "top-shoulder",
+        "strength": "main"
+      },
+      {
+        "regionId": "shoulder-blade-top",
+        "strength": "main"
+      },
+      {
+        "regionId": "between-blades",
+        "strength": "spillover"
+      },
+      {
+        "regionId": "back-shoulder",
+        "strength": "spillover"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "upper-trapezius",
-        "kind": "synergist",
         "note": "Both lift the shoulder blade."
       },
       {
         "muscleId": "splenius-cervicis",
-        "kind": "synergist",
         "note": "Helps the splenius cervicis turn and straighten the neck."
       }
     ],
     "sources": [
-      { "title": "Treating the Levator Scapulae, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/treating-the-levator-scapulae" },
-      { "title": "Trigger Point Therapy: Levator Scapulae (Stretch), Niel Asher Education", "url": "https://nielasher.com/en-es/blogs/video-blog/trigger-point-therapy-levator-scapulae-stretch" },
-      { "title": "Self Help Techniques for Common Shoulder Trigger Points: Upper Trapezius, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/self-help-techniques-for-common-shoulder-trigger-points-upper-trapezius" },
-      { "title": "Neck Spasm: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500" },
-      { "title": "Splenius Cervicis Trigger Points, Morningside Acupuncture NYC", "url": "https://gazelle-chartreuse-eaw2.squarespace.com/blog/splenius-cervicis-trigger-points" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Treating the Levator Scapulae, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/treating-the-levator-scapulae"
+      },
+      {
+        "title": "Trigger Point Therapy: Levator Scapulae (Stretch), Niel Asher Education",
+        "url": "https://nielasher.com/en-es/blogs/video-blog/trigger-point-therapy-levator-scapulae-stretch"
+      },
+      {
+        "title": "Self Help Techniques for Common Shoulder Trigger Points: Upper Trapezius, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/self-help-techniques-for-common-shoulder-trigger-points-upper-trapezius"
+      },
+      {
+        "title": "Neck Spasm: Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500"
+      },
+      {
+        "title": "Splenius Cervicis Trigger Points, Morningside Acupuncture NYC",
+        "url": "https://gazelle-chartreuse-eaw2.squarespace.com/blog/splenius-cervicis-trigger-points"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -333,17 +583,42 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "temple", "strength": "main" },
-      { "pointId": "forehead", "strength": "main" },
-      { "pointId": "back-head", "strength": "spillover" },
-      { "pointId": "skull-base", "strength": "spillover" },
-      { "pointId": "back-neck", "strength": "spillover" }
+      {
+        "regionId": "temple",
+        "strength": "main"
+      },
+      {
+        "regionId": "forehead",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-head",
+        "strength": "spillover"
+      },
+      {
+        "regionId": "skull-base",
+        "strength": "spillover"
+      },
+      {
+        "regionId": "back-neck",
+        "strength": "spillover"
+      }
     ],
-    "related": [],
+    "pullsOn": [],
+    "worksWith": [],
     "sources": [
-      { "title": "Massage for headache and neck pain (suboccipitals), PainScience.com", "url": "https://www.painscience.com/articles/spot-01-suboccipitals.php" },
-      { "title": "Neck Spasm: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "Massage for headache and neck pain (suboccipitals), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-01-suboccipitals.php"
+      },
+      {
+        "title": "Neck Spasm: Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -363,33 +638,71 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "side-neck", "strength": "main" },
-      { "pointId": "back-neck", "strength": "main" },
-      { "pointId": "temple", "strength": "main" },
-      { "pointId": "back-head", "strength": "spillover" },
-      { "pointId": "between-blades", "strength": "spillover" },
-      { "pointId": "mid-back", "strength": "spillover" }
+      {
+        "regionId": "side-neck",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-neck",
+        "strength": "main"
+      },
+      {
+        "regionId": "temple",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-head",
+        "strength": "spillover"
+      },
+      {
+        "regionId": "between-blades",
+        "strength": "spillover"
+      },
+      {
+        "regionId": "mid-back",
+        "strength": "spillover"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "levator-scapulae",
-        "kind": "synergist",
         "note": "Both lift the shoulder blade."
       },
       {
         "muscleId": "rhomboids",
-        "kind": "satellite",
         "note": "Active knots in the rhomboids often come with active knots here."
       }
     ],
     "sources": [
-      { "title": "How to Treat a Trigger Point: Trapezius, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/how-to-treat-a-trigger-point-trapezius" },
-      { "title": "Self Help Techniques for Common Shoulder Trigger Points: Upper Trapezius, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/self-help-techniques-for-common-shoulder-trigger-points-upper-trapezius" },
-      { "title": "Referred pain from trapezius muscle trigger points shares similar characteristics with chronic tension type headache (Eur J Pain, 2007)", "url": "https://europepmc.org/article/MED/16919982" },
-      { "title": "Massage for thoracic outlet syndrome, throat and chest pain (scalenes), PainScience.com", "url": "https://www.painscience.com/articles/spot-04-scalenes.php" },
-      { "title": "Trigger points in the rhomboids (Soft Tissue and Trigger Point Release, Jane Johnson), Human Kinetics", "url": "https://us.humankinetics.com/blogs/excerpt/trigger-points-in-the-rhomboids" },
-      { "title": "Neck Spasm: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500" },
-      { "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com", "url": "https://www.painscience.com/articles/self-massage.php" }
+      {
+        "title": "How to Treat a Trigger Point: Trapezius, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/how-to-treat-a-trigger-point-trapezius"
+      },
+      {
+        "title": "Self Help Techniques for Common Shoulder Trigger Points: Upper Trapezius, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/self-help-techniques-for-common-shoulder-trigger-points-upper-trapezius"
+      },
+      {
+        "title": "Referred pain from trapezius muscle trigger points shares similar characteristics with chronic tension type headache (Eur J Pain, 2007)",
+        "url": "https://europepmc.org/article/MED/16919982"
+      },
+      {
+        "title": "Massage for thoracic outlet syndrome, throat and chest pain (scalenes), PainScience.com",
+        "url": "https://www.painscience.com/articles/spot-04-scalenes.php"
+      },
+      {
+        "title": "Trigger points in the rhomboids (Soft Tissue and Trigger Point Release, Jane Johnson), Human Kinetics",
+        "url": "https://us.humankinetics.com/blogs/excerpt/trigger-points-in-the-rhomboids"
+      },
+      {
+        "title": "Neck Spasm: Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=zp4500"
+      },
+      {
+        "title": "Basic Self-Massage Tips for Myofascial Trigger Points, PainScience.com",
+        "url": "https://www.painscience.com/articles/self-massage.php"
+      }
     ]
   },
   {
@@ -409,30 +722,59 @@
     },
     "gentleOnly": false,
     "refersTo": [
-      { "pointId": "back-head", "strength": "main" },
-      { "pointId": "back-neck", "strength": "main" },
-      { "pointId": "top-shoulder", "strength": "main" },
-      { "pointId": "shoulder-blade-top", "strength": "main" },
-      { "pointId": "temple", "strength": "spillover" }
+      {
+        "regionId": "back-head",
+        "strength": "main"
+      },
+      {
+        "regionId": "back-neck",
+        "strength": "main"
+      },
+      {
+        "regionId": "top-shoulder",
+        "strength": "main"
+      },
+      {
+        "regionId": "shoulder-blade-top",
+        "strength": "main"
+      },
+      {
+        "regionId": "temple",
+        "strength": "spillover"
+      }
     ],
-    "related": [
+    "pullsOn": [],
+    "worksWith": [
       {
         "muscleId": "levator-scapulae",
-        "kind": "synergist",
         "note": "Helps turn the head to the same side and straighten the neck."
       },
       {
         "muscleId": "upper-trapezius",
-        "kind": "synergist",
         "note": "Helps straighten the neck."
       }
     ],
     "sources": [
-      { "title": "Trigger Point Therapy: Splenius Capitis/Splenius Cervicis, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-splenius-capitis-splenius-cervicis" },
-      { "title": "Trigger Point Release for Splenius Cervicis, Niel Asher Education", "url": "https://nielasher.com/blogs/video-blog/trigger-point-release-for-splenius-cervicis-and-capitis" },
-      { "title": "Stretching for Pain Relief and Rehabilitation: Splenius Cervicis, Niel Asher Education", "url": "https://www.nielasher.com/blogs/video-blog/stretching-for-pain-relief-and-rehabilitation-splenius-cervicis" },
-      { "title": "Splenius Cervicis Trigger Points, Morningside Acupuncture NYC", "url": "https://gazelle-chartreuse-eaw2.squarespace.com/blog/splenius-cervicis-trigger-points" },
-      { "title": "Neck: Exercises, MyHealth Alberta", "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1500" }
+      {
+        "title": "Trigger Point Therapy: Splenius Capitis/Splenius Cervicis, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/trigger-point-therapy-splenius-capitis-splenius-cervicis"
+      },
+      {
+        "title": "Trigger Point Release for Splenius Cervicis, Niel Asher Education",
+        "url": "https://nielasher.com/blogs/video-blog/trigger-point-release-for-splenius-cervicis-and-capitis"
+      },
+      {
+        "title": "Stretching for Pain Relief and Rehabilitation: Splenius Cervicis, Niel Asher Education",
+        "url": "https://www.nielasher.com/blogs/video-blog/stretching-for-pain-relief-and-rehabilitation-splenius-cervicis"
+      },
+      {
+        "title": "Splenius Cervicis Trigger Points, Morningside Acupuncture NYC",
+        "url": "https://gazelle-chartreuse-eaw2.squarespace.com/blog/splenius-cervicis-trigger-points"
+      },
+      {
+        "title": "Neck: Exercises, MyHealth Alberta",
+        "url": "https://myhealth.alberta.ca/Health/aftercareinformation/pages/conditions.aspx?hwid=ad1500"
+      }
     ]
   }
 ]

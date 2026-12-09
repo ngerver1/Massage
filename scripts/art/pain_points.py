@@ -1,7 +1,8 @@
-"""Place the named pain points on the body art, anchored to BodyParts3D bone landmarks.
+"""Place the region seeds on the body art, anchored to BodyParts3D bone landmarks.
 
 Usage: python3 scripts/art/pain_points.py <dagno-model-dir> <render-dir> <repo-root>
-Writes src/body/points.json. Positions are in each view's image pixels.
+Writes scripts/art/seeds.json (one seed per named region, in image pixels).
+regions.py grows each seed into a region (SPEC D18).
 Bilateral points are defined on the right side (x < 0) and mirrored.
 """
 
@@ -68,6 +69,8 @@ def main(model_dir, render_dir, repo):
     patella = B("right patella").mean(axis=0)
     tib = B("right tibia")
     tib_top = ext("right tibia", 1, +1)
+    fem_low = fem[fem[:, 1] < fem[:, 1].min() + 0.06]
+    lat_condyle = fem_low[np.argmin(fem_low[:, 0])]  # outermost point of the lower femur (right side)
     med_malleolus = ext("right tibia", 1, -1)
     lat_malleolus = ext("right fibula", 1, -1)
     calc = B("right calcaneus")
@@ -137,8 +140,9 @@ def main(model_dir, render_dir, repo):
         ("inner-thigh", "Inner thigh", "Thigh and knee", "front", off(fem_mid, dx=0.06, dy=0.06), True),
         ("outer-thigh", "Outer thigh", "Thigh and knee", "back", off(fem_mid, dx=-0.045, dy=0.03), True),
         ("back-thigh", "Back of thigh", "Thigh and knee", "back", off(fem_mid, dx=0.01), True),
+        ("outer-knee", "Outer knee", "Thigh and knee", "front", off(lat_condyle, dx=0.005, dy=-0.01), True),
         ("kneecap", "Kneecap", "Thigh and knee", "front", patella, True),
-        ("inner-knee", "Inner knee", "Thigh and knee", "front", off(tib_top, dx=0.055, dy=-0.015), True),
+        ("inner-knee", "Inner knee", "Thigh and knee", "front", off(tib_top, dx=0.035, dy=0.0), True),
         ("back-knee", "Back of knee", "Thigh and knee", "back", off(tib_top, dy=0.02), True),
         # Lower leg and foot
         ("shin", "Shin", "Lower leg and foot", "front", off(mid(tib_top, med_malleolus), dx=-0.01), True),
@@ -170,7 +174,7 @@ def main(model_dir, render_dir, repo):
         if bilateral:
             spots.append(project(pos * np.array([-1, 1, 1]), view))
         out.append({"id": pid, "label": label, "group": group, "view": view, "spots": [[round(a, 1) for a in sp] for sp in spots]})
-    Path(repo, "src", "body", "points.json").write_text(json.dumps(out, indent=1))
+    Path(repo, "scripts", "art", "seeds.json").write_text(json.dumps(out, indent=1))
     print(len(out), "points")
 
 

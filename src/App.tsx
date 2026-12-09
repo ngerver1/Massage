@@ -1,51 +1,63 @@
 import { useCallback, useState } from 'react';
 import { BodyMap } from './body/BodyMap';
-import { ART, MUSCLE_IDS, POINTS, groupedPoints } from './body/art';
+import { ART, MUSCLE_IDS, REGIONS, groupedRegions, regionById } from './body/art';
 import { MuscleCard } from './components/MuscleCard';
 import { muscleById } from './data/muscles';
 import { muscleName } from './data/names';
-import { coveredPointIds, rankMusclesForPoint } from './data/ranking';
+import { coveredRegionIds, rankSuspects, type Suspect } from './data/ranking';
 import type { Selection } from './hashState';
 import { useSelection } from './useSelection';
 
-type Tab = 'points' | 'muscles';
+type Tab = 'regions' | 'muscles';
 
 const WHERE: Record<string, string> = { front: 'front view', back: 'back view', sole: 'soles' };
-const COVERED = coveredPointIds();
+const COVERED = coveredRegionIds();
 
 /** Drop ids that don't exist, so a stale or hand-typed link can't break the page. */
 const validSelection = (sel: Selection): Selection => ({
-  pointId: sel.pointId && POINTS.some((p) => p.id === sel.pointId) ? sel.pointId : null,
+  regionId: sel.regionId && REGIONS.some((r) => r.id === sel.regionId) ? sel.regionId : null,
   muscleId: sel.muscleId && muscleById(sel.muscleId) ? sel.muscleId : null,
 });
+
+function reasonLine(s: Suspect): string {
+  const where = `on the ${WHERE[ART.muscles[s.muscle.id].view]}`;
+  const gentle = s.muscle.gentleOnly ? ' · gentle pressure only' : '';
+  switch (s.reason) {
+    case 'refers':
+      return `Refers pain here · ${where}${gentle}`;
+    case 'pulls':
+      return `Pulls on this area through the ${s.via} · ${where}${gentle}`;
+    case 'spillover':
+      return `Sometimes refers pain here · ${where}${gentle}`;
+    case 'worksWith':
+      return `Works with ${(s.worksWithIds ?? []).map((id) => muscleById(id)?.name ?? id).join(' and ')} · worth checking${gentle}`;
+  }
+}
 
 export function App() {
   const [sel, go, back] = useSelection(useCallback(validSelection, []));
   const [browseId, setBrowseId] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>('points');
+  const [tab, setTab] = useState<Tab>('regions');
 
-  const point = sel.pointId ? POINTS.find((p) => p.id === sel.pointId) ?? null : null;
-  const ranked = sel.pointId ? rankMusclesForPoint(sel.pointId) : [];
+  const region = sel.regionId ? regionById(sel.regionId) ?? null : null;
+  const suspects = sel.regionId ? rankSuspects(sel.regionId) : [];
   const card = sel.muscleId ? muscleById(sel.muscleId) ?? null : null;
-  const cardRank = ranked.find((r) => r.muscle.id === sel.muscleId)?.rank;
+  const cardRank = suspects.find((s) => s.muscle.id === sel.muscleId)?.rank;
 
-  const selectPoint = (id: string) => {
+  const selectRegion = (id: string) => {
     setBrowseId(null);
-    setTab('points');
-    go({ pointId: id, muscleId: null });
+    setTab('regions');
+    go({ regionId: id, muscleId: null });
   };
-  const openMuscle = (id: string) => go({ pointId: sel.pointId, muscleId: id });
-  const closeCard = () => back({ pointId: sel.pointId, muscleId: null });
+  const openMuscle = (id: string) => go({ regionId: sel.regionId, muscleId: id });
+  const closeCard = () => back({ regionId: sel.regionId, muscleId: null });
 
-  const highlighted = ranked.length
-    ? ranked.map((r) => r.muscle.id)
-    : card
-      ? [card.id]
-      : browseId
-        ? [browseId]
-        : [];
-  const ranks = Object.fromEntries(ranked.map((r) => [r.muscle.id, r.rank]));
-  const related = card ? card.related.map((r) => r.muscleId) : [];
+  const highlighted = suspects.length ? suspects.map((s) => s.muscle.id) : card ? [card.id] : browseId ? [browseId] : [];
+  const dashed = [
+    ...suspects.filter((s) => s.reason === 'worksWith').map((s) => s.muscle.id),
+    ...(card ? card.worksWith.map((w) => w.muscleId) : []),
+  ];
+  const ranks = Object.fromEntries(suspects.map((s) => [s.muscle.id, s.rank]));
 
   return (
     <div className="app">
@@ -55,35 +67,35 @@ export function App() {
       </header>
 
       <BodyMap
-        selectedPointId={sel.pointId}
-        highlightedMuscleIds={highlighted}
+        selectedRegionId={sel.regionId}
+        highlightedMuscleIds={card ? [...new Set([...highlighted, ...card.worksWith.map((w) => w.muscleId)])] : highlighted}
         muscleRanks={ranks}
         focusedMuscleId={card?.id ?? null}
-        relatedMuscleIds={related}
-        onSelectPoint={selectPoint}
+        dashedMuscleIds={dashed}
+        onSelectRegion={selectRegion}
       />
 
       <section className="sheet" aria-live="polite">
         {card ? (
           <MuscleCard muscle={card} rank={cardRank} onClose={closeCard} onOpenMuscle={openMuscle} />
-        ) : point ? (
+        ) : region ? (
           <div className="sheet__selection">
-            <h2 className="sheet__title">{point.label}</h2>
-            {ranked.length ? (
+            <h2 className="sheet__title">{region.label}</h2>
+            {suspects.length ? (
               <>
-                <p className="sheet__note">Muscles that can send pain here, most likely first:</p>
+                <p className="sheet__note">Suspects, most likely first. Test them in order:</p>
                 <ol className="targets">
-                  {ranked.map((r) => (
-                    <li key={r.muscle.id}>
-                      <button type="button" className="target" onClick={() => openMuscle(r.muscle.id)}>
-                        <span className="target__rank">{r.rank}</span>
+                  {suspects.map((s) => (
+                    <li key={s.muscle.id}>
+                      <button
+                        type="button"
+                        className={s.reason === 'worksWith' ? 'target target--neighbour' : 'target'}
+                        onClick={() => openMuscle(s.muscle.id)}
+                      >
+                        <span className="target__rank">{s.rank}</span>
                         <span className="target__text">
-                          <span className="target__name">{r.muscle.name}</span>
-                          <span className="target__meta">
-                            {r.muscle.plainName} · on the {WHERE[ART.muscles[r.muscle.id].view]}
-                            {r.strength === 'spillover' ? ' · less common' : ''}
-                            {r.muscle.gentleOnly ? ' · gentle pressure only' : ''}
-                          </span>
+                          <span className="target__name">{s.muscle.name}</span>
+                          <span className="target__meta">{reasonLine(s)}</span>
                         </span>
                         <span className="target__chevron" aria-hidden="true">
                           ›
@@ -105,29 +117,29 @@ export function App() {
         {card ? null : (
           <>
             <div className="tabs" role="tablist">
-              <button type="button" role="tab" aria-selected={tab === 'points'} onClick={() => setTab('points')}>
-                Pain points
+              <button type="button" role="tab" aria-selected={tab === 'regions'} onClick={() => setTab('regions')}>
+                Where it hurts
               </button>
               <button type="button" role="tab" aria-selected={tab === 'muscles'} onClick={() => setTab('muscles')}>
                 Muscles
               </button>
             </div>
 
-            {tab === 'points' ? (
+            {tab === 'regions' ? (
               <div className="list">
-                {groupedPoints().map(({ group, points }) => (
+                {groupedRegions().map(({ group, regions }) => (
                   <section key={group}>
                     <h3 className="list__group">{group}</h3>
                     <div className="chips">
-                      {points.map((p) => (
+                      {regions.map((r) => (
                         <button
-                          key={p.id}
+                          key={r.id}
                           type="button"
-                          className={COVERED.has(p.id) ? 'chip' : 'chip chip--empty'}
-                          aria-pressed={p.id === sel.pointId}
-                          onClick={() => selectPoint(p.id)}
+                          className={COVERED.has(r.id) ? 'chip' : 'chip chip--empty'}
+                          aria-pressed={r.id === sel.regionId}
+                          onClick={() => selectRegion(r.id)}
                         >
-                          {p.label}
+                          {r.label}
                         </button>
                       ))}
                     </div>
@@ -147,9 +159,9 @@ export function App() {
                       onClick={() => {
                         if (muscleById(id)) {
                           setBrowseId(null);
-                          go({ pointId: null, muscleId: id });
+                          go({ regionId: null, muscleId: id });
                         } else {
-                          if (sel.pointId) go({ pointId: null, muscleId: null });
+                          if (sel.regionId) go({ regionId: null, muscleId: null });
                           setBrowseId(id === browseId ? null : id);
                         }
                       }}

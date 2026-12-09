@@ -672,6 +672,22 @@
   ]
  },
  {
+  "id": "outer-knee",
+  "label": "Outer knee",
+  "group": "Thigh and knee",
+  "view": "front",
+  "spots": [
+   [
+    345.6,
+    1733.9
+   ],
+   [
+    636.3,
+    1733.9
+   ]
+  ]
+ },
+ {
   "id": "kneecap",
   "label": "Kneecap",
   "group": "Thigh and knee",
@@ -694,12 +710,12 @@
   "view": "front",
   "spots": [
    [
-    463.3,
-    1770.1
+    436.4,
+    1749.9
    ],
    [
-    518.6,
-    1770.1
+    545.5,
+    1749.9
    ]
   ]
  },

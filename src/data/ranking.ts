@@ -1,25 +1,59 @@
-import { MUSCLES } from './muscles';
+import { MUSCLES, muscleById } from './muscles';
 import type { Muscle } from './schema';
 
-export type RankedMuscle = { muscle: Muscle; rank: number; strength: 'main' | 'spillover' };
+export type SuspectReason = 'refers' | 'pulls' | 'spillover' | 'worksWith';
 
-export const MAX_TARGETS = 4;
+export type Suspect = {
+  muscle: Muscle;
+  rank: number;
+  reason: SuspectReason;
+  /** For "pulls on": the band or tendon it pulls through. */
+  via?: string;
+  /** For "works with": the suspects it works with. */
+  worksWithIds?: string[];
+};
+
+export const MAX_SUSPECTS = 5;
 
 /**
- * Muscles that refer pain to a point, most likely first: main referrers before
- * spillover, then in muscles.json order (which follows the SPEC content table).
+ * One ranked suspect list for a region (SPEC D21): main referrers and "pulls on"
+ * first, then spillover referrers, then "works with" neighbours of those suspects,
+ * moved up when several suspects share them. Ties keep muscles.json order.
+ * (Muscles that helped before go first once history arrives in milestone 5.)
  */
-export function rankMusclesForPoint(pointId: string): RankedMuscle[] {
-  const hits: { muscle: Muscle; strength: 'main' | 'spillover'; order: number }[] = [];
-  MUSCLES.forEach((muscle, order) => {
-    const ref = muscle.refersTo.find((r) => r.pointId === pointId);
-    if (ref) hits.push({ muscle, strength: ref.strength, order });
-  });
-  hits.sort((a, b) => (a.strength === b.strength ? a.order - b.order : a.strength === 'main' ? -1 : 1));
-  return hits.slice(0, MAX_TARGETS).map((h, i) => ({ muscle: h.muscle, strength: h.strength, rank: i + 1 }));
+export function rankSuspects(regionId: string): Suspect[] {
+  const order = new Map(MUSCLES.map((m, i) => [m.id, i]));
+  const first: Suspect[] = [];
+  const second: Suspect[] = [];
+  for (const muscle of MUSCLES) {
+    const ref = muscle.refersTo.find((r) => r.regionId === regionId);
+    const pull = muscle.pullsOn.find((p) => p.regionId === regionId);
+    if (ref?.strength === 'main') first.push({ muscle, rank: 0, reason: 'refers' });
+    else if (pull) first.push({ muscle, rank: 0, reason: 'pulls', via: pull.via });
+    else if (ref) second.push({ muscle, rank: 0, reason: 'spillover' });
+  }
+  const direct = [...first, ...second];
+  const directIds = new Set(direct.map((s) => s.muscle.id));
+
+  const neighbours = new Map<string, string[]>();
+  for (const s of direct) {
+    for (const w of s.muscle.worksWith) {
+      if (directIds.has(w.muscleId) || !muscleById(w.muscleId)) continue;
+      neighbours.set(w.muscleId, [...(neighbours.get(w.muscleId) ?? []), s.muscle.id]);
+    }
+  }
+  const third: Suspect[] = [...neighbours.entries()]
+    .sort(([a, x], [b, y]) => y.length - x.length || (order.get(a)! - order.get(b)!))
+    .map(([id, by]) => ({ muscle: muscleById(id)!, rank: 0, reason: 'worksWith', worksWithIds: by }));
+
+  // A neighbour shared by several suspects moves up past single spillover referrers.
+  const sharedNeighbours = third.filter((s) => (s.worksWithIds?.length ?? 0) > 1);
+  const otherNeighbours = third.filter((s) => (s.worksWithIds?.length ?? 0) <= 1);
+  const list = [...first, ...sharedNeighbours, ...second, ...otherNeighbours];
+  return list.slice(0, MAX_SUSPECTS).map((s, i) => ({ ...s, rank: i + 1 }));
 }
 
-/** Points with at least one muscle that refers pain there. */
-export function coveredPointIds(): Set<string> {
-  return new Set(MUSCLES.flatMap((m) => m.refersTo.map((r) => r.pointId)));
+/** Regions with at least one direct suspect (refers to or pulls on). */
+export function coveredRegionIds(): Set<string> {
+  return new Set(MUSCLES.flatMap((m) => [...m.refersTo, ...m.pullsOn].map((r) => r.regionId)));
 }
