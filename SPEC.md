@@ -19,12 +19,19 @@ Exported from the original spec (PDF). The decisions below were made after it wa
 | D9 | If no source can be found for a muscle–area link (anterior deltoid → front of shoulder, supinator → outer elbow, quadratus plantae → heel and arch), **that muscle is dropped from that area** and the drop is noted in the PR. | Every entry needs a source (D3). |
 | D10 | **Anatomical detail is wanted.** The original "zones only, no anatomical detail" rule is dropped. | Nick wants to be very specific about where it hurts. |
 | D11 | **Muscle-first data model.** Each muscle lists the pain points it refers to (main or spillover); the app works out the candidates for a tapped point. The 10 hand-written area lists are replaced. | Specific points scale without a hand-written list per point. |
-| D12 | **~54 named pain points** (`src/body/points.json`), each anchored to a bone landmark (for example "Outer elbow" = lateral epicondyle) and mirrored to both sides. Tapping picks the nearest point. Pinch-to-zoom is on. | Specificity, while keeping two taps. |
+| D12 | *Superseded by D18.* **~54 named pain points** (`src/body/points.json`), each anchored to a bone landmark (for example "Outer elbow" = lateral epicondyle) and mirrored to both sides. Tapping picks the nearest point. Pinch-to-zoom is on. | Specificity, while keeping two taps. |
 | D13 | **Muscle systems.** Each muscle lists related muscles: synergists (share its job, can take the load) and satellite trigger points. Cards show them as "Also check", sourced like everything else. | Massaging one muscle can leave another overloaded. |
 | D14 | **Art from BodyParts3D** (© DBCLS, CC BY 4.0, via the `@dagno/anatomy-model` npm package), rendered by `scripts/art/`. The skin is the base illustration; each muscle's true outline is projected onto the same view. Genitals are smoothed out; muscle borders are not drawn until a muscle is highlighted. Supersedes D1's simple silhouette and D2's drawn sole: front and back stay side by side, with a rendered soles inset. | The first two art sources (a stylised mannequin, then the ecorche-body model) were too vague or mislabelled most trunk and neck muscles. |
 | D15 | **Every muscle shape is verified**: `scripts/art/check_attachments.py` confirms each muscle reaches its origin and insertion bones (28 of 28 within 12 mm). Quadratus lumborum and temporalis are not in BodyParts3D; they are drawn from their bony attachments and marked as drawn. | The shapes carry the app's accuracy as much as the text does. |
 | D16 | **Area list brought forward** from milestone 5: the bottom panel lists every pain point by region, and a Muscles tab shows each muscle's shape for checking. | The list labels the points before you tap. |
-| D17 | Logging which targets helped is **later**, not v1. | Nick's call. |
+| D17 | *Superseded by D23.* Logging which targets helped is **later**, not v1. | Nick's call. |
+| D18 | **Regions replace points.** About 40–50 named regions, each a shaded area anchored to bone landmarks (for example "Outer knee" or "Between the shoulder blades"). Tapping anywhere inside selects it. Regions don't overlap and are bilateral. | A point implies a 1 cm spot; pain is felt over an area. |
+| D19 | **The app works like a physio.** Flow: where does it hurt → suspects → press test → treat → remember. | Find the source muscle, not just the sore spot. |
+| D20 | **Three link types:** "refers pain to" (trigger point referral), "pulls on" (tension through a band or tendon, for example TFL → outer knee via the IT band), "works with" (neighbouring or complementary muscle). All are sourced. | Most of Nick's pain has come from neighbouring or complementary muscles, not the sore one. |
+| D21 | **One ranked suspect list.** Order: muscles that helped you before → main referrers and "pulls on" → spillover referrers → "works with" neighbours of those suspects, which move up if several suspects share them. Usually 2–5 suspects. | Keep it simple: one list, test in order. |
+| D22 | **Press test on every card:** "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next suspect. | That's how a physio confirms the source. |
+| D23 | **Remember what helped** (brought forward from "Later ideas"). "This helped" and "Didn't help" buttons are stored on the phone only, and helped muscles rank first next time for that region. | Personal history is the strongest signal. |
+| D24 | **"Outer knee" region added.** | Nick's knee pain came from TFL, and there was no outer-knee spot. |
 
 ## Overview
 
@@ -32,8 +39,9 @@ Pain Map is a phone-first web app: tap where it hurts, and a body diagram lights
 
 **Goals**
 
-- Answer "I hurt here, what do I work on?" in two taps, with the answer drawn on the body.
-- Cover the 10 most common pain areas in v1, every entry taken from a named source.
+- Find the source muscle, not just the sore spot. Referred pain and neighbouring muscles are the core.
+- Simple flow: tap where it hurts, test the suspects in order, treat the one that reproduces your pain.
+- Learn from what works for you.
 - Work offline from the home screen.
 
 **Non-goals**
@@ -45,13 +53,13 @@ The model behind it is myofascial referred pain: a tight spot in one muscle is f
 
 ## User flow
 
-Two taps from pain to a massage target:
+1. **Where does it hurt?** Tap a region (or pick from the list). It tints red.
+2. **Suspects.** One numbered list, most likely first, each highlighted on the body.
+3. **Test.** Each card starts with a press test. Yes → treat. No → next. Not sure → treat gently.
+4. **Treat.** Massage (tool, cue, time), then stretch (hold). Gentle-only muscles: warning, stretch first.
+5. **Remember.** "This helped" moves the muscle to the top for that region next time, labelled "Helped you before".
 
-1. **Tap where it hurts** (or pick from the list).
-2. **Highlight 2–4 targets** on both bodies at once.
-3. **Open a muscle card**: find it, massage, stretch.
-
-A tap on the body (or a pick from the area list) highlights the ranked targets straight away; tapping one opens its card. A red-flag safety screen before the targets is deferred to v2.
+A red-flag safety screen before the suspects is deferred to v2.
 
 ## v1 content: 10 pain areas
 
@@ -93,47 +101,52 @@ Two things the data must capture that the table can't:
 
 ## Data model
 
-Content lives in `src/data/muscles.json`, validated with a Zod schema at build time so a missing source or a bad reference fails the build. Pain points and muscle shapes come from the art pipeline (`src/body/points.json`, `src/body/art.json`), and the validator checks every reference against them.
+Content lives in `src/data/muscles.json`, validated with a Zod schema at build time so a missing source or a bad reference fails the build. Regions and muscle shapes come from the art pipeline (`src/body/regions.json`, `src/body/art.json`), and the validator checks every reference against them. History lives only in the phone's local storage.
 
 ```ts
 type Source = { title: string; url: string };
 
+type Region = { id: string; label: string; group: string; view: "front" | "back" | "sole"; shape: string };
+
 type Muscle = {
-  id: string;            // "quadratus-lumborum"; must exist in art.json
-  name: string;          // "Quadratus lumborum"
-  plainName: string;     // "Deep muscle beside the lower spine"
-  findIt: string;        // one line: how to locate it
+  id: string; name: string; plainName: string;
+  findIt: string;
+  pressTest: string;                         // NEW: where to press, what a positive feels like
   massage: { tool: "fingers" | "ball" | "roller"; cue: string; duration: string };
   stretch: { name: string; cue: string; hold: string };
-  gentleOnly: boolean;   // near vessels/nerves: no hard pressure, stretch shown first
-  refersTo: { pointId: string; strength: "main" | "spillover" }[]; // pain points it refers to
-  related: { muscleId: string; kind: "synergist" | "satellite"; note: string }[];
-  sources: Source[];     // at least one; every claim above comes from these
+  gentleOnly: boolean;
+  refersTo: { regionId: string; strength: "main" | "spillover" }[];   // was pointId
+  pullsOn: { regionId: string; via: string }[];                       // NEW
+  worksWith: { muscleId: string; note: string }[];                    // replaces related (synergist/satellite)
+  sources: Source[];
 };
+
+type HistoryEntry = { regionId: string; muscleId: string; result: "helped" | "didnt"; date: string };  // NEW, local storage only
 ```
 
-For a tapped point, the candidates are every muscle whose `refersTo` includes it: main referrers first, then spillover, up to four. `related` drives "Also check" on each card.
+**Ranking (D21).** One ranked suspect list. Order: muscles that helped you before → main referrers and "pulls on" → spillover referrers → "works with" neighbours of those suspects, which move up if several suspects share them. Usually 2–5 suspects.
 
 ## UI and body visual
 
-One screen. Front and back bodies side by side, with the soles inset beside the back body's feet (D14). The art is a rendered image per view; pain points, highlights and tap handling are SVG on top, addressed by id.
+One screen. Front and back bodies side by side, with the soles inset beside the back body's feet (D14). The art is a rendered image per view; regions, highlights and tap handling are SVG on top, addressed by id.
 
 **Body states**
 
-| State | Pain point | Muscles | Everything else |
+| State | Region | Muscles | Everything else |
 |---|---|---|---|
-| Idle | Small faint markers on every point | Hidden | Plain body |
-| Point tapped | Red marker, both sides | Candidates drawn in their true shape: accent fill, solid outline, numbered by rank | Unchanged |
-| Muscle selected | Red marker | Selected muscle pulses; related muscles shown in a third, dashed style | Unchanged |
+| Idle | Faint outline | Hidden | Plain body |
+| Region tapped | Red tint, both sides | Suspects: blue, in their true shape, with rank numbers; "works with" suspects dashed | Unchanged |
+| Muscle selected | Red tint | Selected muscle pulses; others stay as above | Unchanged |
 
 **Layout (portrait phone)**
 
 - Top: title.
 - Middle: front and back bodies, about 60% of screen height, labelled "Front" and "Back", soles inset bottom right. Pinch to zoom, drag to pan, double-tap to reset.
-- Bottom panel: the selected point, then tabs: "Pain points" (every point grouped by region; the full flow works without touching the body) and, from milestone 3, the ranked muscles with their cards.
-- The current point and card live in the URL hash, so Android's back gesture closes a card instead of leaving the app.
+- Bottom panel: lists the regions grouped by body area (the full flow works without touching the body). After a tap, the suspect list, with a "works with [muscle]" line under neighbours and "Helped you before" where it applies.
+- Card order: name and plain name → press test → find it → massage → stretch (stretch first if gentle-only) → works with → This helped / Didn't help → sources → "Suggestions to try, not a diagnosis."
+- The current region and card live in the URL hash, so Android's back gesture closes a card instead of leaving the app.
 
-**Accessibility.** Every point is a labelled button reachable by keyboard; the list path works without the body; highlights differ from pain markers in outline style as well as colour; pulsing respects reduced-motion settings.
+**Accessibility.** Every region is a labelled button reachable by keyboard; the list path works without the body; highlights differ from the red region tint in outline style as well as colour; pulsing respects reduced-motion settings.
 
 **Credits.** BodyParts3D (© The Database Center for Life Science, CC BY 4.0) is credited in the app.
 
@@ -157,15 +170,15 @@ Vite + React + TypeScript, a static build deployed to GitHub Pages by a GitHub A
 src/
   data/muscles.json
   data/schema.ts        # Zod schemas + types
+  data/history.ts       # local-storage log of what helped
   body/art.json         # generated: view images, traced muscle outlines
-  body/points.json      # generated: named pain points, from bone landmarks
-  body/BodyView.tsx     # one view: image + highlights + point markers
+  body/regions.json     # generated: region outlines from bone landmarks
+  body/BodyView.tsx     # one view: image + highlights + regions
   body/BodyMap.tsx      # front, back and soles, with pinch zoom
-public/body/            # generated: front, back and sole images
-scripts/art/            # renders the art from BodyParts3D, checks muscle attachments
-  components/TargetSheet.tsx
   components/MuscleCard.tsx
   App.tsx
+public/body/            # generated: front, back and sole images
+scripts/art/            # renders the art from BodyParts3D, checks muscle attachments
 scripts/validate-data.ts
 .github/workflows/deploy.yml
 CLAUDE.md               # accuracy rules for Claude Code
@@ -177,23 +190,24 @@ PLAN.md                 # build plan and milestone status
 
 The biggest risk in this app is plausible but wrong content, not code. A made-up referral pattern looks exactly like a real one, so these rules apply to every entry. They are copied into `CLAUDE.md`.
 
-1. Claude Code never writes muscle, referral or technique content from its own knowledge into the data files. Every entry is drafted from a page Claude Code has actually read, and cites it.
+1. Claude Code never writes muscle, referral, pulls on, works with, press test or technique content from its own knowledge into the data files. Every entry is drafted from a page Claude Code has actually read, and cites it.
 2. Any named, linkable source counts (D5). Prefer Travell & Simons, *The Trigger Point Therapy Workbook* by Clair Davies, PainScience.com and peer-reviewed papers; physio or hospital sites are fine for stretches. If no source can be found, leave the entry out (D9).
 3. Text is written in our own words. No copied paragraphs or traced diagrams.
 4. Every target card ends with the same one-line note: "Suggestions to try, not a diagnosis."
+5. "Works with" links are labelled "worth checking", because their evidence is thinner than for referral maps.
 
 ## Build milestones
 
 Each milestone is a Claude Code session ending in a pull request; merging it deploys.
 
-| # | Milestone | Done when |
+| # | Milestone | Status |
 |---|---|---|
-| 1 | Skeleton and deploy | Done: Vite app live on GitHub Pages from Actions |
-| 1b | Anatomical art and pain points | BodyParts3D art in the app, ~54 named points, pinch zoom, point list, muscle shapes verified and viewable |
-| 2 | Data and first muscles | Zod schema and validator; the 11 muscles behind lower back, between the shoulder blades and back of neck, each with `refersTo`, `related` and sources; build fails on a missing source or bad reference |
-| 3 | Highlights and cards | Tapping a point highlights its ranked muscles in their true shapes, opens the cards, and shows "Also check" |
-| 4 | Remaining muscles | All 30 muscles filled in |
-| 5 | PWA and polish | Installs to the Android home screen, works in airplane mode |
+| 1, 1b, 2 | Skeleton, art, first 11 muscles | Done |
+| 3 | Muscle cards, back gesture | Built (PR #6) |
+| 4 | Regions replace points; outer knee; remap the 11 muscles' `refersTo` onto regions (checked against their sources); `pullsOn` and `worksWith`; physio-order ranking | Next (cloud) |
+| 5 | Press test on every card; this helped / didn't help; history ranking | Needs sources: local |
+| 6 | Remaining 19 muscles, hip and thigh first (TFL, quads, gluteus minimus) | Needs sources: local |
+| 7 | Installable, offline, polish | |
 
 Prompt to start each milestone in Claude Code: "Read SPEC.md, CLAUDE.md and PLAN.md. Build milestone N only."
 
@@ -207,7 +221,6 @@ Prompt to start each milestone in Claude Code: "Read SPEC.md, CLAUDE.md and PLAN
 **Later ideas**
 
 - Red-flag safety screen: 3–5 yes/no questions per area before targets show, routing to a GP, physio or 000 (lists to be checked against Healthdirect).
-- A log of which targets helped ("after working X, Y hurt"), so rankings adapt to you over time.
 - A routine timer that steps through massage and stretch with countdowns, like cook mode.
 - Left/right sides as separate zones.
 - A watch or Kindle quick-view of your saved routines.
