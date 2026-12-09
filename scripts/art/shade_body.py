@@ -16,7 +16,8 @@ SKIN_LIGHT = np.array([247, 240, 233]) / 255
 SKIN_MID = np.array([226, 208, 194]) / 255
 SKIN_SHADOW = np.array([176, 150, 136]) / 255
 OUTLINE = np.array([96, 78, 70]) / 255
-SEAM = np.array([150, 126, 114]) / 255
+SEAM = np.array([186, 164, 150]) / 255
+SEAM_STRENGTH = 0.16  # barely-there borders; muscles only stand out when highlighted
 # Seam clean-up: the abdominal slip of pectoralis major joins the sternocostal head, and
 # rectus abdominis is only mapped on one side in the source model, so it is left unseamed.
 SEAM_MERGE = {227: 226, 230: 229, 252: 0}
@@ -95,7 +96,7 @@ def shade(buffers, out_dir, view, skin_id):
         merged[merged == src] = dst
     labels = smooth_labels(merged, body)
     seams = edge_map(labels) & body & (blur(body, 2) > 0.99)
-    rgb = mix(rgb, SEAM, np.clip(blur(seams, 0.9) * 1.3, 0, 0.6))
+    rgb = mix(rgb, SEAM, np.clip(blur(seams, 1.2) * 1.2, 0, 1) * SEAM_STRENGTH)
 
     sil = edge_map(body.astype(int))
     depth_step = np.zeros(z.shape, bool)
