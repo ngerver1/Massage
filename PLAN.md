@@ -56,6 +56,8 @@ Status: built; PR open.
 - **Ranking (D21):** `rankMuscles`: main referrers and "pulls on" → "works with" neighbours shared by several likely muscles → spillover → other neighbours; up to five. History goes first once milestone 5 adds it.
 - **UI:** each likely muscle says why it's listed ("Refers pain here", "Sometimes refers pain here", "Works with X · worth checking"); neighbours have a dashed border and dashed outline on the body; the card shows "Works with (worth checking)".
 
+Muscle outlines are cleaned up in `export_assets.py` (gaps closed, holes filled, tendon strands and fragments dropped, edges smoothed, a gap kept at the spine) so every muscle shares one look; thoracic erector spinae is drawn from iliocostalis and longissimus.
+
 Known gaps: the outer knee has no likely muscles yet (TFL and the quads arrive in milestone 6); region edges are straight-line splits between seeds, so some look angular.
 
 ## Milestone 5: Press test and history (local)

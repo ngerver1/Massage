@@ -8,8 +8,6 @@ export type BodyViewProps = {
   muscleRanks?: Record<string, number>;
   /** The muscle whose card is open: drawn stronger, others fade back. */
   focusedMuscleId?: string | null;
-  /** "Works with" likely muscles and neighbours: drawn with a dashed outline. */
-  dashedMuscleIds?: string[];
   onSelectRegion: (id: string) => void;
   label: string;
 };
@@ -21,7 +19,6 @@ export function BodyView({
   highlightedMuscleIds,
   muscleRanks = {},
   focusedMuscleId = null,
-  dashedMuscleIds = [],
   onSelectRegion,
   label,
 }: BodyViewProps) {
@@ -32,7 +29,6 @@ export function BodyView({
   const muscleClass = (id: string) =>
     [
       'muscle',
-      dashedMuscleIds.includes(id) ? 'muscle--dashed' : '',
       focusedMuscleId === id ? 'muscle--focused' : focusedMuscleId ? 'muscle--faded' : '',
     ]
       .filter(Boolean)

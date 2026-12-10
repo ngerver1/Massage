@@ -54,11 +54,6 @@ export function App() {
 
   // One muscle on the body at a time: the open card's, else the current one in the list.
   const shownId = card?.id ?? current?.muscle.id ?? browseId;
-  const dashed = card
-    ? card.worksWith.map((w) => w.muscleId)
-    : current?.reason === 'worksWith'
-      ? [current.muscle.id]
-      : [];
   const highlighted = shownId ? [shownId, ...(card ? card.worksWith.map((w) => w.muscleId) : [])] : [];
 
   return (
@@ -72,7 +67,6 @@ export function App() {
         selectedRegionId={sel.regionId}
         highlightedMuscleIds={highlighted}
         focusedMuscleId={card ? card.id : null}
-        dashedMuscleIds={dashed}
         onSelectRegion={selectRegion}
       />
 

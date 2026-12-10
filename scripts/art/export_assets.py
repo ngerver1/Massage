@@ -11,10 +11,37 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
+from scipy import ndimage
 from skimage import measure
 
 HERE = Path(__file__).parent
 SIMPLIFY_PX = 1.2
+
+
+def disk(r):
+    y, x = np.ogrid[-r : r + 1, -r : r + 1]
+    return x * x + y * y <= r * r
+
+
+def clean(mask, midline_x=None, scale=1.0):
+    """One consistent look for every muscle (raw scan outlines are ragged):
+    close the gaps between a muscle's columns, fill holes, drop tendon strands and
+    tiny fragments, smooth the edge, and keep a small gap at the spine so left and
+    right read as two muscles. `scale` is pixels per base pixel (1 for the 2400 px views)."""
+    r = lambda v: max(1, int(round(v * scale)))  # noqa: E731
+    m = ndimage.binary_closing(np.pad(mask, r(16)), structure=disk(r(9)))[r(16):-r(16), r(16):-r(16)]
+    m = ndimage.binary_fill_holes(m)
+    m = ndimage.binary_opening(m, structure=disk(r(4)))  # tendons into the fingers, slivers
+    lab, n = ndimage.label(m)
+    if n:
+        sizes = ndimage.sum(m, lab, range(1, n + 1))
+        keep = 1 + np.nonzero(sizes >= max(sizes.max() * 0.15, 60 * scale * scale))[0]
+        m = np.isin(lab, keep)
+    m = ndimage.gaussian_filter(m.astype(float), r(3)) > 0.5
+    if midline_x is not None:
+        x0, x1 = int(midline_x - r(3)), int(midline_x + r(3)) + 1
+        m[:, x0:x1] = False
+    return m
 
 
 def trace(mask):
@@ -47,7 +74,9 @@ def main(render_dir, repo):
     masks = np.load(r / "muscle-masks.npz")
     muscles = {}
     for mid, m in spec.items():
-        mask = masks[mid] & alpha[m["view"]]
+        view = m["view"]
+        mid_x = None if view == "sole" else views[view]["width"] / 2
+        mask = clean(masks[mid] & alpha[view], mid_x, 0.25 if view == "sole" else 1.0)
         muscles[mid] = {"view": m["view"], "d": trace(mask), "source": "drawn" if "drawn" in m else "BodyParts3D"}
     art = {
         "credit": "Body and muscle shapes: BodyParts3D, © The Database Center for Life Science, CC BY 4.0 (adapted).",
