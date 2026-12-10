@@ -60,7 +60,24 @@ Muscle outlines are cleaned up in `export_assets.py` (gaps closed, holes filled,
 
 Known gaps: the outer knee has no likely muscles yet (TFL and the quads arrive in milestone 6); region edges are straight-line splits between seeds, so some look angular.
 
-## Milestone 5: Press test and history (local)
+## Milestone 4b: Systems first (cloud)
+
+Status: built; PR open.
+
+- `src/data/systems.json` + `systems.ts`: four systems supported by the existing sourced "works with" notes: shoulder-blade lifters (upper trapezius, levator scapulae), neck straighteners (splenius cervicis, levator scapulae, upper trapezius), spine straighteners (thoracic and lumbar erector spinae, quadratus lumborum), pelvis tippers (quadratus lumborum, iliopsoas). The validator rejects a member with no sourced works-with link to another member.
+- `src/data/grouping.ts`: `groupsForRegion` turns the ranked muscles into systems (best member's rank first; referrers before "shares the load") plus single muscles with no system yet.
+- Screen: "What to check" row of systems and single muscles; the chosen system is shaded on the body with the current member strongest; member chips step through it; "Next" moves through members, then the next group. Cards say which systems a muscle is part of.
+
+## Milestone 5: Knee and hip system (local)
+
+Status: next. Run as a local session (needs medical sites). Nick's case first (SPEC D27).
+
+1. Add muscles to `muscles.json` from sources read in the session: tensor fasciae latae, gluteus minimus, vastus lateralis (all three already have outlines in `art.json`). Each with `refersTo` (regions), `pullsOn`, `worksWith`, `findIt`, `pressTest`, massage, stretch and sources.
+2. IT band: TFL (and gluteus maximus if a source supports it) `pullsOn` the `outer-knee` region `via: "IT band"`, only if a source says so. Check the existing gluteus medius entry for sourced links to TFL and gluteus minimus.
+3. Add a "Hip abductors" system (job: move the leg out to the side and steady the pelvis) with gluteus medius, gluteus minimus and TFL, as far as sourced works-with links allow; vastus lateralis joins only if a source links it.
+4. Check on the phone: tapping "Outer knee" should lead with the hip system and show TFL with "Pulls on this area through the IT band".
+
+## Milestone 6: Press test and history (local)
 
 Status: not started. Run as a local session (needs medical sites).
 
@@ -68,10 +85,10 @@ Status: not started. Run as a local session (needs medical sites).
 2. `src/data/history.ts` (D23): "This helped" / "Didn't help" on every card, stored in local storage only; helped muscles rank first for that region, labelled "Helped you before".
 3. Card order per SPEC: name → press test → find it → massage → stretch → works with → this helped / didn't help → sources → note.
 
-## Milestone 6: Remaining 19 muscles (local)
+## Milestone 7: Remaining muscles (local)
 
 Status: not started. Hip and thigh first (tensor fasciae latae, quadriceps, gluteus minimus), then the rest, with `refersTo`, `pullsOn`, `worksWith`, `pressTest` and sources, as in milestone 2. Anterior deltoid, supinator and quadratus plantae need a source for their referral (SPEC D9); drop them if none is found. Replace the Morningside Acupuncture source if a stronger one covers the same claims.
 
-## Milestone 7: Installable, offline, polish
+## Milestone 8: Installable, offline, polish
 
 Status: not started. `vite-plugin-pwa` (manifest, icons, precache of the body images), offline check in Playwright, Nick checks the install and airplane mode on his phone; tidy the art's rough edges.

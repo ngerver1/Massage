@@ -32,6 +32,9 @@ Exported from the original spec (PDF). The decisions below were made after it wa
 | D22 | **Press test on every card:** "Press here ~10 s. Does it bring on your familiar pain?" Yes → treat; no → next likely muscle. | That's how a physio confirms the source. |
 | D23 | **Remember what helped** (brought forward from "Later ideas"). "This helped" and "Didn't help" buttons are stored on the phone only, and helped muscles rank first next time for that region. | Personal history is the strongest signal. |
 | D24 | **"Outer knee" region added.** | Nick's knee pain came from TFL, and there was no outer-knee spot. |
+| D25 | **Systems first.** A system is a group of muscles that share a job (for example the hip abductors: gluteus medius, gluteus minimus, TFL). Tapping a region shows what to check as systems, most likely first: the whole system is shaded on the body, the muscle being checked is drawn strongest, and members that don't send pain there themselves are listed as "shares the load". A likely muscle with no system mapped yet stands on its own in its ranked place. | When one muscle in a system is tight or released, the others take more load; that's how Nick's pain has behaved. |
+| D26 | **Systems are sourced.** `src/data/systems.json` lists each system's name, job and members; a muscle can only be a member if a sourced "works with" link joins it to another member (checked at build time). Fascial chains are out (D20/3A). | Keeps systems to established anatomy. |
+| D27 | **Knee first.** The next content is Nick's case: outer knee pain from TFL pulling through the IT band, inside a hip abductor system (gluteus medius, gluteus minimus, TFL), plus vastus lateralis. | His real pain drives the order. |
 
 ## Overview
 
@@ -202,12 +205,12 @@ Each milestone is a Claude Code session ending in a pull request; merging it dep
 
 | # | Milestone | Status |
 |---|---|---|
-| 1, 1b, 2 | Skeleton, art, first 11 muscles | Done |
-| 3 | Muscle cards, back gesture | Built (PR #6) |
-| 4 | Regions replace points; outer knee; remap the 11 muscles' `refersTo` onto regions (checked against their sources); `pullsOn` and `worksWith`; physio-order ranking | Next (cloud) |
-| 5 | Press test on every card; this helped / didn't help; history ranking | Needs sources: local |
-| 6 | Remaining 19 muscles, hip and thigh first (TFL, quads, gluteus minimus) | Needs sources: local |
-| 7 | Installable, offline, polish | |
+| 1, 1b, 2, 3, 4 | Skeleton, art, first 11 muscles, cards, regions | Done |
+| 4b | Systems first (D25, D26) with the four systems the existing sources support | Built |
+| 5 | Knee and hip system (D27): TFL, gluteus minimus, vastus lateralis; IT band "pulls on" the outer knee; hip abductor system with gluteus medius | Needs sources: local |
+| 6 | Press test on every card; this helped / didn't help; history ranking | Needs sources: local |
+| 7 | Remaining muscles, with their systems | Needs sources: local |
+| 8 | Installable, offline, polish | |
 
 Prompt to start each milestone in Claude Code: "Read SPEC.md, CLAUDE.md and PLAN.md. Build milestone N only."
 

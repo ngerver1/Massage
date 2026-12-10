@@ -4,7 +4,8 @@ import { ART, MUSCLE_IDS, REGIONS, groupedRegions, regionById } from './body/art
 import { MuscleCard } from './components/MuscleCard';
 import { muscleById } from './data/muscles';
 import { muscleName } from './data/names';
-import { coveredRegionIds, rankMuscles, type RankedMuscle } from './data/ranking';
+import { groupsForRegion, type Group, type GroupEntry } from './data/grouping';
+import { coveredRegionIds } from './data/ranking';
 import type { Selection } from './hashState';
 import { useSelection } from './useSelection';
 
@@ -19,30 +20,46 @@ const validSelection = (sel: Selection): Selection => ({
   muscleId: sel.muscleId && muscleById(sel.muscleId) ? sel.muscleId : null,
 });
 
-function reasonLine(m: RankedMuscle): string {
-  switch (m.reason) {
+function roleLine(e: GroupEntry): string {
+  switch (e.role) {
     case 'refers':
       return 'Often sends pain here';
     case 'pulls':
-      return `Pulls on this area through the ${m.via}`;
+      return `Pulls on this area through the ${e.via}`;
     case 'spillover':
       return 'Sometimes sends pain here';
-    case 'worksWith':
-      return `Works with ${(m.worksWithIds ?? []).map((id) => muscleById(id)?.name ?? id).join(' and ')} · worth checking`;
+    case 'sharesLoad':
+      return 'Shares the load in this system: check it too';
   }
 }
+
+const groupTitle = (g: Group) => (g.kind === 'system' ? g.system.name : g.entries[0].muscle.name);
 
 export function App() {
   const [sel, go, back] = useSelection(useCallback(validSelection, []));
   const [browseId, setBrowseId] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('regions');
+  const [groupIndex, setGroupIndex] = useState(0);
   const [step, setStep] = useState(0);
 
   const region = sel.regionId ? regionById(sel.regionId) ?? null : null;
-  const ranked = sel.regionId ? rankMuscles(sel.regionId) : [];
+  const groups = sel.regionId ? groupsForRegion(sel.regionId) : [];
   const card = sel.muscleId ? muscleById(sel.muscleId) ?? null : null;
-  useEffect(() => setStep(0), [sel.regionId]);
-  const current = ranked[Math.min(step, ranked.length - 1)];
+  useEffect(() => {
+    setGroupIndex(0);
+    setStep(0);
+  }, [sel.regionId]);
+  const group = groups[Math.min(groupIndex, groups.length - 1)];
+  const current = group?.entries[Math.min(step, group.entries.length - 1)];
+  const pickGroup = (i: number) => {
+    setGroupIndex(i);
+    setStep(0);
+  };
+  const next = () => {
+    if (group && step < group.entries.length - 1) setStep(step + 1);
+    else if (groupIndex < groups.length - 1) pickGroup(groupIndex + 1);
+  };
+  const hasNext = Boolean(group && (step < group.entries.length - 1 || groupIndex < groups.length - 1));
 
   const selectRegion = (id: string) => {
     setBrowseId(null);
@@ -52,9 +69,16 @@ export function App() {
   const openMuscle = (id: string) => go({ regionId: sel.regionId, muscleId: id });
   const closeCard = () => back({ regionId: sel.regionId, muscleId: null });
 
-  // One muscle on the body at a time: the open card's, else the current one in the list.
+  // The body shows the whole system being checked, with the current muscle strongest.
   const shownId = card?.id ?? current?.muscle.id ?? browseId;
-  const highlighted = shownId ? [shownId, ...(card ? card.worksWith.map((w) => w.muscleId) : [])] : [];
+  const groupIds = !card && group ? group.entries.map((e) => e.muscle.id) : [];
+  const highlighted = card
+    ? [card.id]
+    : groupIds.length
+      ? groupIds
+      : shownId
+        ? [shownId]
+        : [];
 
   return (
     <div className="app">
@@ -66,7 +90,7 @@ export function App() {
       <BodyMap
         selectedRegionId={sel.regionId}
         highlightedMuscleIds={highlighted}
-        focusedMuscleId={card ? card.id : null}
+        focusedMuscleId={card ? null : groupIds.length > 1 ? (current?.muscle.id ?? null) : null}
         onSelectRegion={selectRegion}
       />
 
@@ -74,37 +98,58 @@ export function App() {
         {card ? (
           <MuscleCard
             muscle={card}
-            rank={ranked.find((m) => m.muscle.id === card.id)?.rank}
+            rank={undefined}
             onClose={closeCard}
             onOpenMuscle={openMuscle}
           />
         ) : region ? (
           <div className="sheet__selection">
             <h2 className="sheet__title">{region.label}</h2>
-            {current ? (
+            {group && current ? (
               <>
-                <div className="steps" role="tablist" aria-label="Muscles to check, most likely first">
-                  {ranked.map((m, i) => (
+                <p className="list__group">What to check, most likely first</p>
+                <div className="groups" role="tablist">
+                  {groups.map((g, i) => (
                     <button
-                      key={m.muscle.id}
+                      key={g.id}
                       type="button"
                       role="tab"
-                      aria-selected={i === step}
-                      aria-label={`${m.rank}. ${m.muscle.name}`}
-                      className={m.reason === 'worksWith' ? 'step step--neighbour' : 'step'}
-                      onClick={() => setStep(i)}
+                      aria-selected={i === groupIndex}
+                      className={g.kind === 'system' ? 'group-chip group-chip--system' : 'group-chip'}
+                      onClick={() => pickGroup(i)}
                     >
-                      {m.rank}
+                      <span className="group-chip__n">{i + 1}</span>
+                      {groupTitle(g)}
                     </button>
                   ))}
                 </div>
                 <div className="check">
-                  <p className="check__count">
-                    Muscle {current.rank} of {ranked.length}
-                  </p>
-                  <h3 className="check__name">{current.muscle.name}</h3>
+                  {group.kind === 'system' ? (
+                    <>
+                      <p className="check__count">System</p>
+                      <h3 className="check__name">{group.system.name}</h3>
+                      <p className="check__meta">{group.system.job}. When one of these is tight, the others take more load.</p>
+                      <div className="steps" role="tablist" aria-label="Muscles in this system">
+                        {group.entries.map((e, i) => (
+                          <button
+                            key={e.muscle.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={i === step}
+                            className="member"
+                            onClick={() => setStep(i)}
+                          >
+                            {e.muscle.name}
+                          </button>
+                        ))}
+                      </div>
+                    </>
+                  ) : (
+                    <p className="check__count">On its own · no system mapped yet</p>
+                  )}
+                  <h3 className={group.kind === 'system' ? 'check__muscle' : 'check__name'}>{current.muscle.name}</h3>
                   <p className="check__meta">
-                    {reasonLine(current)} · on the {WHERE[ART.muscles[current.muscle.id].view]}
+                    {roleLine(current)} · on the {WHERE[ART.muscles[current.muscle.id].view]}
                     {current.muscle.gentleOnly ? ' · gentle pressure only' : ''}
                   </p>
                   <p className="check__find">{current.muscle.pressTest ?? current.muscle.findIt}</p>
@@ -112,9 +157,9 @@ export function App() {
                     <button type="button" className="button button--primary" onClick={() => openMuscle(current.muscle.id)}>
                       How to treat it
                     </button>
-                    {step < ranked.length - 1 ? (
-                      <button type="button" className="button" onClick={() => setStep(step + 1)}>
-                        Next muscle ›
+                    {hasNext ? (
+                      <button type="button" className="button" onClick={next}>
+                        Next ›
                       </button>
                     ) : null}
                   </div>
