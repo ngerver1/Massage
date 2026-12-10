@@ -1,0 +1,26 @@
+[
+  {
+    "id": "shoulder-blade-lifters",
+    "name": "Shoulder-blade lifters",
+    "job": "Lift the shoulder blade towards the ear",
+    "members": ["upper-trapezius", "levator-scapulae"]
+  },
+  {
+    "id": "neck-straighteners",
+    "name": "Neck straighteners",
+    "job": "Straighten the neck and turn the head",
+    "members": ["splenius-cervicis", "levator-scapulae", "upper-trapezius"]
+  },
+  {
+    "id": "spine-straighteners",
+    "name": "Spine straighteners",
+    "job": "Straighten the back from a forward bend",
+    "members": ["thoracic-erector-spinae", "lumbar-erector-spinae", "quadratus-lumborum"]
+  },
+  {
+    "id": "pelvis-tippers",
+    "name": "Pelvis tippers",
+    "job": "Tip the pelvis forwards",
+    "members": ["quadratus-lumborum", "iliopsoas"]
+  }
+]

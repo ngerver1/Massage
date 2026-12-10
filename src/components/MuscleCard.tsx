@@ -1,5 +1,6 @@
 import type { Muscle } from '../data/schema';
 import { muscleById } from '../data/muscles';
+import { systemsFor } from '../data/systems';
 
 const TOOL: Record<Muscle['massage']['tool'], string> = {
   fingers: 'Fingers or thumb',
@@ -41,6 +42,11 @@ export function MuscleCard({ muscle, rank, onClose, onOpenMuscle }: Props) {
             {muscle.name}
           </h3>
           <p className="card__plain">{muscle.plainName}</p>
+          {systemsFor(muscle.id).length ? (
+            <p className="card__plain">
+              Part of: {systemsFor(muscle.id).map((s) => s.name).join(', ')}
+            </p>
+          ) : null}
         </div>
         <button type="button" className="card__close" onClick={onClose} aria-label="Close card">
           ×
