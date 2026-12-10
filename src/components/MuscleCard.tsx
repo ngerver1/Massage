@@ -71,7 +71,7 @@ export function MuscleCard({ muscle, rank, onClose, onOpenMuscle }: Props) {
       {muscle.worksWith.length ? (
         <section className="card__section">
           <h4>Works with (worth checking)</h4>
-          <p className="card__meta">Neighbours that share the load; shown with a dashed outline on the body.</p>
+          <p className="card__meta">Neighbours that share the load; also shown on the body.</p>
           <ul className="card__related">
             {muscle.worksWith.map((w) => (
               <li key={w.muscleId}>

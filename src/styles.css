@@ -239,11 +239,6 @@ body {
   }
 }
 
-.muscle--dashed {
-  fill: rgba(29, 95, 209, 0.12);
-  stroke-dasharray: 6 4;
-  stroke-width: 2px;
-}
 
 .badge {
   pointer-events: none;
